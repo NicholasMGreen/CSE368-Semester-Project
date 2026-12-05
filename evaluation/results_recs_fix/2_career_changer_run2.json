@@ -1,0 +1,205 @@
+{
+  "overall_assessment": "Dana Whitfield has a solid foundation in programming skills, but lacks direct experience as a frontend developer. Her part-time web development certificate and projects show promise, but more experience in a real-world setting is necessary to match the requirements of this role.",
+  "match_score": 40,
+  "matched_skills": [
+    "JavaScript",
+    "React",
+    "HTML",
+    "CSS",
+    "Git"
+  ],
+  "missing_skills": [
+    "TypeScript",
+    "Testing library (e.g. Jest)",
+    "Personal project portfolio"
+  ],
+  "experience_feedback": "While Dana's experience as a mathematics teacher shows her organizational and problem-solving skills, it is not directly relevant to the frontend development role. Her projects, however, demonstrate her ability to build and deploy a React app and a Python tool.",
+  "recommendations": [
+    "In the Projects section, Dana should highlight the technical skills she used to build Recipe Box and Gradebook CLI, and explain how they relate to the responsibilities of this role. This will help demonstrate her potential to build user interfaces in React.",
+    "In the SKILLS section, Dana should remove the mention of 'B.A. Mathematics' as it is not directly relevant to the frontend development role. Instead, she could use this section to describe her experience with problem-solving and critical thinking, which are valuable skills for a frontend developer.",
+    "In the EXPERIENCE section, Dana should consider adding more context about her coding club experience, such as the types of problems she helped students solve or the technologies she used to facilitate the club. This will help demonstrate her ability to work on real-world projects and apply technical skills to solve problems."
+  ],
+  "keywords": [
+    "JavaScript",
+    "React",
+    "HTML",
+    "CSS",
+    "Git",
+    "Problem-solving",
+    "Critical thinking"
+  ],
+  "annotations": [
+    {
+      "line_id": 3,
+      "feedback": "The line should mention the job description or relevant work experience.",
+      "type": "missing",
+      "improved_text": ""
+    },
+    {
+      "line_id": 4,
+      "feedback": "",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 6,
+      "feedback": "Consider adding a brief description of the skills gained as a math teacher.",
+      "type": "improvement",
+      "improved_text": ""
+    },
+    {
+      "line_id": 7,
+      "feedback": "Emphasize the relevance of teaching algebra and statistics to a large class size.",
+      "type": "improvement",
+      "improved_text": "Taught algebra and statistics to classes of 28 students, honing skills in lesson planning and classroom management."
+    },
+    {
+      "line_id": 8,
+      "feedback": "Highlight the technical skills gained from building a spreadsheet grade tracker.",
+      "type": "improvement",
+      "improved_text": "Built a spreadsheet grade tracker used by the whole department, showcasing ability to design and implement efficient systems."
+    },
+    {
+      "line_id": 9,
+      "feedback": "Emphasize the technical skills gained from running an after-school coding club.",
+      "type": "improvement",
+      "improved_text": "Ran an after-school coding club using Scratch and Python, developing strong problem-solving and communication skills."
+    },
+    {
+      "line_id": 10,
+      "feedback": "Highlight the organizational skills gained from scheduling 40 tutors across three locations.",
+      "type": "improvement",
+      "improved_text": ""
+    },
+    {
+      "line_id": 11,
+      "feedback": "",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 13,
+      "feedback": "Although it's good to see a project with React, adding more context about the project's purpose or features would be helpful.",
+      "type": "improvement",
+      "improved_text": "A React app for saving family recipes, where users can share and discover new recipes."
+    },
+    {
+      "line_id": 14,
+      "feedback": "Mentioning the deployment platform and its relevance to the project would provide more insight into the project's capabilities.",
+      "type": "improvement",
+      "improved_text": "A React app for saving family recipes, deployed on Netlify for fast and secure access."
+    },
+    {
+      "line_id": 15,
+      "feedback": "The tool's purpose and any notable features would help illustrate its value as a skill.",
+      "type": "missing",
+      "improved_text": ""
+    },
+    {
+      "line_id": 17,
+      "feedback": "The list of technologies is comprehensive and relevant to the job requirements.",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 19,
+      "feedback": "Including the institution name and the specific certification earned would lend credibility to the claim.",
+      "type": "improvement",
+      "improved_text": "A Web Development Certificate from Buffalo State University."
+    },
+    {
+      "line_id": 20,
+      "feedback": "The degree and field of study would provide context about the applicant's academic background.",
+      "type": "missing",
+      "improved_text": ""
+    }
+  ],
+  "resume_lines": [
+    {
+      "id": 0,
+      "text": "Dana Whitfield"
+    },
+    {
+      "id": 1,
+      "text": "dana.whitfield@example.com | (716) 555-0198 | Buffalo, NY"
+    },
+    {
+      "id": 2,
+      "text": "SUMMARY"
+    },
+    {
+      "id": 3,
+      "text": "High school math teacher moving into software development."
+    },
+    {
+      "id": 4,
+      "text": "Completed a part-time web development certificate in 2024."
+    },
+    {
+      "id": 5,
+      "text": "EXPERIENCE"
+    },
+    {
+      "id": 6,
+      "text": "Mathematics Teacher, Kenmore West High School (2017 - Present)"
+    },
+    {
+      "id": 7,
+      "text": "Taught algebra and statistics to classes of 28 students"
+    },
+    {
+      "id": 8,
+      "text": "Built a spreadsheet grade tracker used by the whole department"
+    },
+    {
+      "id": 9,
+      "text": "Ran an after-school coding club using Scratch and Python"
+    },
+    {
+      "id": 10,
+      "text": "Tutoring Coordinator, Buffalo Learning Center (2015 - 2017)"
+    },
+    {
+      "id": 11,
+      "text": "Scheduled 40 tutors across three locations each week"
+    },
+    {
+      "id": 12,
+      "text": "PROJECTS"
+    },
+    {
+      "id": 13,
+      "text": "Recipe Box - React app for saving family recipes"
+    },
+    {
+      "id": 14,
+      "text": "Uses React hooks and localStorage, deployed on Netlify"
+    },
+    {
+      "id": 15,
+      "text": "Gradebook CLI - Python tool for calculating weighted averages"
+    },
+    {
+      "id": 16,
+      "text": "SKILLS"
+    },
+    {
+      "id": 17,
+      "text": "JavaScript, React, HTML, CSS, Python, Git"
+    },
+    {
+      "id": 18,
+      "text": "EDUCATION"
+    },
+    {
+      "id": 19,
+      "text": "Web Development Certificate, Buffalo State, 2024"
+    },
+    {
+      "id": 20,
+      "text": "B.A. Mathematics, SUNY Geneseo, 2015"
+    }
+  ],
+  "extracted_resume_text": "Dana Whitfield\ndana.whitfield@example.com | (716) 555-0198 | Buffalo, NY\nSUMMARY\nHigh school math teacher moving into software development.\nCompleted a part-time web development certificate in 2024.\nEXPERIENCE\nMathematics Teacher, Kenmore West High School (2017 - Present)\n- Taught algebra and statistics to classes of 28 students\n- Built a spreadsheet grade tracker used by the whole department\n- Ran an after-school coding club using Scratch and Python\nTutoring Coordinator, Buffalo Learning Center (2015 - 2017)\n- Scheduled 40 tutors across three locations each week\nPROJECTS\nRecipe Box - React app for saving family recipes\n- Uses React hooks and localStorage, deployed on Netlify\nGradebook CLI - Python tool for calculating weighted averages\nSKILLS\nJavaScript, React, HTML, CSS, Python, Git\nEDUCATION\nWeb Development Certificate, Buffalo State, 2024\nB.A. Mathematics, SUNY Geneseo, 2015\n\n",
+  "focus_sections": ""
+}

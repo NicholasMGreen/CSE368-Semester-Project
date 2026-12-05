@@ -1,0 +1,112 @@
+[
+  {
+    "pair": "1_backend_engineer",
+    "job": "1_backend_engineer",
+    "run": 1,
+    "status": 200,
+    "seconds": 41.6,
+    "match_score": 70,
+    "matched": 7,
+    "missing": 3,
+    "annotations": 14
+  },
+  {
+    "pair": "2_career_changer",
+    "job": "2_junior_frontend",
+    "run": 1,
+    "status": 200,
+    "seconds": 27.1,
+    "match_score": 60,
+    "matched": 5,
+    "missing": 3,
+    "annotations": 14
+  },
+  {
+    "pair": "3_overqualified",
+    "job": "3_entry_level_software",
+    "run": 1,
+    "status": 200,
+    "seconds": 28.5,
+    "match_score": 60,
+    "matched": 3,
+    "missing": 2,
+    "annotations": 13
+  },
+  {
+    "pair": "4_new_grad",
+    "job": "4_swe_intern",
+    "run": 1,
+    "status": 200,
+    "seconds": 27.8,
+    "match_score": 60,
+    "matched": 4,
+    "missing": 2,
+    "annotations": 14
+  },
+  {
+    "pair": "5_data_analyst",
+    "job": "5_ml_engineer",
+    "run": 1,
+    "status": 200,
+    "seconds": 30.8,
+    "match_score": 30,
+    "matched": 3,
+    "missing": 8,
+    "annotations": 13
+  },
+  {
+    "pair": "1_backend_engineer",
+    "job": "1_backend_engineer",
+    "run": 2,
+    "status": 200,
+    "seconds": 22.7,
+    "match_score": 80,
+    "matched": 3,
+    "missing": 3,
+    "annotations": 14
+  },
+  {
+    "pair": "2_career_changer",
+    "job": "2_junior_frontend",
+    "run": 2,
+    "status": 200,
+    "seconds": 22.5,
+    "match_score": 60,
+    "matched": 6,
+    "missing": 2,
+    "annotations": 14
+  },
+  {
+    "pair": "3_overqualified",
+    "job": "3_entry_level_software",
+    "run": 2,
+    "status": 200,
+    "seconds": 27.9,
+    "match_score": 30,
+    "matched": 5,
+    "missing": 3,
+    "annotations": 14
+  },
+  {
+    "pair": "4_new_grad",
+    "job": "4_swe_intern",
+    "run": 2,
+    "status": 200,
+    "seconds": 22.6,
+    "match_score": 80,
+    "matched": 5,
+    "missing": 2,
+    "annotations": 14
+  },
+  {
+    "pair": "5_data_analyst",
+    "job": "5_ml_engineer",
+    "run": 2,
+    "status": 200,
+    "seconds": 21.6,
+    "match_score": 40,
+    "matched": 3,
+    "missing": 7,
+    "annotations": 13
+  }
+]

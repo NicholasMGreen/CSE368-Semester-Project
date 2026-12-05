@@ -1,0 +1,207 @@
+{
+  "overall_assessment": "The candidate has relevant experience in building Python services, including designing PostgreSQL schemas and containerizing services with Docker. However, their experience with caching and performance tuning is limited, which may be a gap for this role.",
+  "match_score": 70,
+  "matched_skills": [
+    "Python",
+    "SQL",
+    "PostgreSQL",
+    "Docker",
+    "Git",
+    "FastAPI",
+    "Django"
+  ],
+  "missing_skills": [
+    "Cloud deployment experience",
+    "Caching and performance tuning expertise"
+  ],
+  "experience_feedback": "The candidate's experience with containerization and deployment is strong, but their experience with caching and performance tuning is limited. This role requires optimizing response times and implementing caching strategies.",
+  "recommendations": [
+    "The 'SUMMARY' section is too brief and does not clearly highlight the candidate's experience. Expand on their experience with Python services and highlight their achievements.",
+    "The 'PROJECTS' section could be more detailed. Consider adding metrics or data points to demonstrate the impact of their work, such as the increase in requests handled or the reduction in response time.",
+    "The 'SKILLS' section lists both 'Python' twice. Remove the duplicate entry."
+  ],
+  "keywords": [
+    "cloud deployment",
+    "caching",
+    "performance tuning"
+  ],
+  "guardrail_dropped_recommendations": [],
+  "annotations": [
+    {
+      "line_id": 4,
+      "feedback": "The job description asks for 3+ years of professional Python experience, but this line only mentions 4 years.",
+      "type": "improvement",
+      "improved_text": "Backend engineer with 4+ years of experience building Python services."
+    },
+    {
+      "line_id": 6,
+      "feedback": "The job description asks for experience with Docker and cloud deployment, but this line only mentions AWS ECS.",
+      "type": "missing",
+      "improved_text": ""
+    },
+    {
+      "line_id": 7,
+      "feedback": "This line is strong, but consider adding a brief description of the technology used to build the FastAPI endpoints.",
+      "type": "improvement",
+      "improved_text": ""
+    },
+    {
+      "line_id": 8,
+      "feedback": "This line is strong, but consider adding more detail about the caching solution used and its impact on performance.",
+      "type": "improvement",
+      "improved_text": ""
+    },
+    {
+      "line_id": 9,
+      "feedback": "The job description asks for experience with PostgreSQL, but this line only mentions PostgreSQL schemas.",
+      "type": "improvement",
+      "improved_text": ""
+    },
+    {
+      "line_id": 10,
+      "feedback": "This line is strong, but consider adding more detail about the cloud deployment process and the technologies used.",
+      "type": "improvement",
+      "improved_text": ""
+    },
+    {
+      "line_id": 11,
+      "feedback": "This line is strong, but consider adding more detail about the automated testing process and the technologies used.",
+      "type": "improvement",
+      "improved_text": ""
+    },
+    {
+      "line_id": 12,
+      "feedback": "The job description asks for 3+ years of professional Python experience, but this line only mentions 2 years.",
+      "type": "missing",
+      "improved_text": ""
+    },
+    {
+      "line_id": 13,
+      "feedback": "This line is clear but could be more specific about the businesses' needs or the features of the Django application.",
+      "type": "improvement",
+      "improved_text": "Maintained a Django application serving 300 small businesses, providing scalable solutions for their specific use cases."
+    },
+    {
+      "line_id": 14,
+      "feedback": "This line shows a clear improvement in test coverage, but it would be helpful to know more about the testing process.",
+      "type": "improvement",
+      "improved_text": "Improved unit test coverage from 40% to 85%, demonstrating a thorough testing approach that ensured robustness and reliability."
+    },
+    {
+      "line_id": 16,
+      "feedback": "This line lacks context about the project's goals or the benefits of using Flask for the React map frontend.",
+      "type": "missing",
+      "improved_text": ""
+    },
+    {
+      "line_id": 17,
+      "feedback": "This line provides specific details about the data ingestion and caching process, making it a strong candidate for improvement.",
+      "type": "improvement",
+      "improved_text": "Ingests OpenStreetMap data and caches results in Redis to enhance performance and reduce latency."
+    },
+    {
+      "line_id": 19,
+      "feedback": "This line lists relevant technologies, but it would be more effective to provide a brief description of each.",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 21,
+      "feedback": "This line provides limited context about the Computer Science degree and University at Buffalo.",
+      "type": "improvement",
+      "improved_text": "Pursued a B.S. Computer Science degree at University at Buffalo, establishing a strong foundation in software engineering principles."
+    }
+  ],
+  "resume_lines": [
+    {
+      "id": 0,
+      "text": "Jordan Alvarez"
+    },
+    {
+      "id": 1,
+      "text": "jordan.alvarez@example.com | (716) 555-0142 | Buffalo, NY"
+    },
+    {
+      "id": 2,
+      "text": "github.com/jalvarez"
+    },
+    {
+      "id": 3,
+      "text": "SUMMARY"
+    },
+    {
+      "id": 4,
+      "text": "Backend engineer with 4 years of experience building Python services."
+    },
+    {
+      "id": 5,
+      "text": "EXPERIENCE"
+    },
+    {
+      "id": 6,
+      "text": "Software Engineer, Northwind Logistics (2022 - Present)"
+    },
+    {
+      "id": 7,
+      "text": "Built 12 FastAPI endpoints serving 2 million requests per day"
+    },
+    {
+      "id": 8,
+      "text": "Cut average response time from 800ms to 190ms by adding caching"
+    },
+    {
+      "id": 9,
+      "text": "Designed PostgreSQL schemas for the shipment tracking product"
+    },
+    {
+      "id": 10,
+      "text": "Containerized services with Docker and deployed to AWS ECS"
+    },
+    {
+      "id": 11,
+      "text": "Set up GitHub Actions pipelines that run tests on every pull request"
+    },
+    {
+      "id": 12,
+      "text": "Junior Developer, Bluefin Software (2020 - 2022)"
+    },
+    {
+      "id": 13,
+      "text": "Maintained a Django application used by 300 small businesses"
+    },
+    {
+      "id": 14,
+      "text": "Wrote unit tests that raised coverage from 40% to 85%"
+    },
+    {
+      "id": 15,
+      "text": "PROJECTS"
+    },
+    {
+      "id": 16,
+      "text": "TrailFinder - Flask API with a React map frontend"
+    },
+    {
+      "id": 17,
+      "text": "Ingests OpenStreetMap data and caches results in Redis"
+    },
+    {
+      "id": 18,
+      "text": "SKILLS"
+    },
+    {
+      "id": 19,
+      "text": "Python, FastAPI, Django, Flask, SQL, PostgreSQL, Docker, AWS, Git"
+    },
+    {
+      "id": 20,
+      "text": "EDUCATION"
+    },
+    {
+      "id": 21,
+      "text": "B.S. Computer Science, University at Buffalo, 2020"
+    }
+  ],
+  "extracted_resume_text": "Jordan Alvarez\njordan.alvarez@example.com | (716) 555-0142 | Buffalo, NY\ngithub.com/jalvarez\nSUMMARY\nBackend engineer with 4 years of experience building Python services.\nEXPERIENCE\nSoftware Engineer, Northwind Logistics (2022 - Present)\n- Built 12 FastAPI endpoints serving 2 million requests per day\n- Cut average response time from 800ms to 190ms by adding caching\n- Designed PostgreSQL schemas for the shipment tracking product\n- Containerized services with Docker and deployed to AWS ECS\n- Set up GitHub Actions pipelines that run tests on every pull request\nJunior Developer, Bluefin Software (2020 - 2022)\n- Maintained a Django application used by 300 small businesses\n- Wrote unit tests that raised coverage from 40% to 85%\nPROJECTS\nTrailFinder - Flask API with a React map frontend\n- Ingests OpenStreetMap data and caches results in Redis\nSKILLS\nPython, FastAPI, Django, Flask, SQL, PostgreSQL, Docker, AWS, Git\nEDUCATION\nB.S. Computer Science, University at Buffalo, 2020\n\n",
+  "focus_sections": ""
+}

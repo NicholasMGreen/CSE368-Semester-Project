@@ -1,0 +1,194 @@
+{
+  "overall_assessment": "While Marcus Chen has a strong background in software engineering, his experience and skills may not directly align with the entry-level position. He has more than a decade of experience, which may make him overqualified for an entry-level role.",
+  "match_score": 20,
+  "matched_skills": [
+    "Python",
+    "SQL",
+    "Git",
+    "Containerization (with Docker)"
+  ],
+  "missing_skills": [
+    "Flask/Django experience",
+    "AWS experience",
+    "REST API experience beyond Python"
+  ],
+  "experience_feedback": "Chen's experience in leading platform teams and rebuilding complex systems may not be directly applicable to an entry-level role. However, his experience with Python, SQL, and Git are relevant to the position.",
+  "recommendations": [
+    "Emphasize Chen's transferable skills, such as collaboration, problem-solving, and debugging, which are valuable in an entry-level role. Consider rephrasing his experience to focus on the skills gained rather than the specific projects or technologies used."
+  ],
+  "keywords": [
+    "containerization",
+    "cloud computing",
+    "team management"
+  ],
+  "annotations": [
+    {
+      "line_id": 3,
+      "feedback": "The job description asks for an entry-level engineer, but this line describes a staff engineer with 14 years of experience.",
+      "type": "missing",
+      "improved_text": ""
+    },
+    {
+      "line_id": 5,
+      "feedback": "The job description asks for a Bachelor's degree in Computer Science or a related field, but this line describes a degree holder with 14 years of experience.",
+      "type": "improvement",
+      "improved_text": "Bachelor's degree in Computer Science or related field"
+    },
+    {
+      "line_id": 6,
+      "feedback": "The job description does not specify the technologies used, but this line mentions rebuilding the billing platform and migrating to Kubernetes.",
+      "type": "improvement",
+      "improved_text": "Rebuilt billing platform using Python and SQL"
+    },
+    {
+      "line_id": 7,
+      "feedback": "The job description asks for experience with Flask or Django, but this line mentions using Kubernetes.",
+      "type": "improvement",
+      "improved_text": "Experience with Flask or Django"
+    },
+    {
+      "line_id": 8,
+      "feedback": "The job description does not specify the technologies used, but this line mentions writing an internal design review process.",
+      "type": "improvement",
+      "improved_text": "Wrote internal design review process using Python and SQL"
+    },
+    {
+      "line_id": 9,
+      "feedback": "The job description does not specify the technologies used, but this line mentions mentoring junior engineers.",
+      "type": "improvement",
+      "improved_text": "Mentored junior engineers using Python and SQL"
+    },
+    {
+      "line_id": 10,
+      "feedback": "This line already matches the job description, as the candidate is a senior software engineer with experience in Python.",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 11,
+      "feedback": "This line already matches the job description, as the candidate owns the Python service layer handling payments.",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 12,
+      "feedback": "The metric could be more specific, but it's a good start.",
+      "type": "improvement",
+      "improved_text": ""
+    },
+    {
+      "line_id": 13,
+      "feedback": "This line matches the job description and is clear.",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 14,
+      "feedback": "Consider adding more context about the applications being built.",
+      "type": "improvement",
+      "improved_text": "Built REST APIs in Python and Java for network monitoring applications"
+    },
+    {
+      "line_id": 16,
+      "feedback": "This line could be clearer about what the candidate has experience with.",
+      "type": "missing",
+      "improved_text": ""
+    },
+    {
+      "line_id": 18,
+      "feedback": "This line matches the job description and is clear.",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 19,
+      "feedback": "Consider adding more detail about the candidate's degree (e.g., 'Bachelor of Science in Computer Engineering').",
+      "type": "improvement",
+      "improved_text": ""
+    }
+  ],
+  "resume_lines": [
+    {
+      "id": 0,
+      "text": "Marcus Chen"
+    },
+    {
+      "id": 1,
+      "text": "marcus.chen@example.com | (716) 555-0177 | Buffalo, NY"
+    },
+    {
+      "id": 2,
+      "text": "SUMMARY"
+    },
+    {
+      "id": 3,
+      "text": "Staff engineer with 14 years of experience leading platform teams."
+    },
+    {
+      "id": 4,
+      "text": "EXPERIENCE"
+    },
+    {
+      "id": 5,
+      "text": "Staff Software Engineer, Teradyne Systems (2018 - Present)"
+    },
+    {
+      "id": 6,
+      "text": "Led a team of 9 engineers rebuilding the billing platform"
+    },
+    {
+      "id": 7,
+      "text": "Migrated 140 services from EC2 to Kubernetes over 18 months"
+    },
+    {
+      "id": 8,
+      "text": "Wrote the internal design review process now used company wide"
+    },
+    {
+      "id": 9,
+      "text": "Mentored 6 junior engineers, 4 of whom were promoted"
+    },
+    {
+      "id": 10,
+      "text": "Senior Software Engineer, Teradyne Systems (2013 - 2018)"
+    },
+    {
+      "id": 11,
+      "text": "Owned the Python service layer handling payments"
+    },
+    {
+      "id": 12,
+      "text": "Reduced cloud spend by 31% through rightsizing and autoscaling"
+    },
+    {
+      "id": 13,
+      "text": "Software Engineer, Lattice Networks (2010 - 2013)"
+    },
+    {
+      "id": 14,
+      "text": "Built REST APIs in Python and Java for network monitoring"
+    },
+    {
+      "id": 15,
+      "text": "SKILLS"
+    },
+    {
+      "id": 16,
+      "text": "Python, Go, Java, Kubernetes, AWS, Terraform, PostgreSQL, Kafka"
+    },
+    {
+      "id": 17,
+      "text": "EDUCATION"
+    },
+    {
+      "id": 18,
+      "text": "M.S. Computer Science, Rensselaer Polytechnic Institute, 2010"
+    },
+    {
+      "id": 19,
+      "text": "B.S. Computer Engineering, Rensselaer Polytechnic Institute, 2008"
+    }
+  ],
+  "extracted_resume_text": "Marcus Chen\nmarcus.chen@example.com | (716) 555-0177 | Buffalo, NY\nSUMMARY\nStaff engineer with 14 years of experience leading platform teams.\nEXPERIENCE\nStaff Software Engineer, Teradyne Systems (2018 - Present)\n- Led a team of 9 engineers rebuilding the billing platform\n- Migrated 140 services from EC2 to Kubernetes over 18 months\n- Wrote the internal design review process now used company wide\n- Mentored 6 junior engineers, 4 of whom were promoted\nSenior Software Engineer, Teradyne Systems (2013 - 2018)\n- Owned the Python service layer handling payments\n- Reduced cloud spend by 31% through rightsizing and autoscaling\nSoftware Engineer, Lattice Networks (2010 - 2013)\n- Built REST APIs in Python and Java for network monitoring\nSKILLS\nPython, Go, Java, Kubernetes, AWS, Terraform, PostgreSQL, Kafka\nEDUCATION\nM.S. Computer Science, Rensselaer Polytechnic Institute, 2010\nB.S. Computer Engineering, Rensselaer Polytechnic Institute, 2008\n\n",
+  "focus_sections": ""
+}

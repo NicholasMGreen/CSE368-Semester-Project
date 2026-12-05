@@ -1,0 +1,207 @@
+{
+  "overall_assessment": "Dana Whitfield shows potential as a junior frontend developer, but the majority of their experience is in education and tutoring, which may not directly translate to web development. However, their recent part-time web development certificate and personal projects demonstrate a willingness to learn and apply their skills to real-world projects.",
+  "match_score": 60,
+  "matched_skills": [
+    "JavaScript",
+    "React",
+    "HTML",
+    "CSS",
+    "Git"
+  ],
+  "missing_skills": [
+    "TypeScript",
+    "Testing library experience (e.g. Jest)",
+    "Portfolio of personal projects"
+  ],
+  "experience_feedback": "While Dana's teaching experience and tutoring work are relevant to their passion for learning, they may need to highlight how these experiences can be applied to web development. Their coding club experience with Scratch and Python is a good start, but more emphasis on web development-specific tools and frameworks would strengthen their application.",
+  "recommendations": [
+    "Resume section: Projects. Dana's React app, Recipe Box, and Python tool, Gradebook CLI, show promise, but could be more prominent. Consider expanding on these projects to demonstrate the scope and impact of their work.",
+    "Resume section: Skills. While Dana lists a range of skills, they could benefit from more specificity. For example, instead of 'JavaScript', consider 'React hooks and localStorage' to better match the job requirements.",
+    "Resume section: Education. Dana's B.A. in Mathematics demonstrates a strong foundation, but web development-specific courses would be more relevant to the job. Consider adding a relevant course or certification to their education section."
+  ],
+  "keywords": [
+    "JavaScript",
+    "React",
+    "HTML",
+    "CSS",
+    "Git",
+    "Web development",
+    "JavaScript frameworks",
+    "Responsive design"
+  ],
+  "guardrail_dropped_recommendations": [],
+  "annotations": [
+    {
+      "line_id": 3,
+      "feedback": "The line is unclear as it doesn't directly relate to the job description. Consider rephrasing to highlight relevant experience.",
+      "type": "improvement",
+      "improved_text": "High school math teacher with strong problem-solving skills"
+    },
+    {
+      "line_id": 4,
+      "feedback": "The line doesn't provide specific details about the part-time web development certificate. Consider adding more context about the certificate's content and relevance to the job.",
+      "type": "missing",
+      "improved_text": ""
+    },
+    {
+      "line_id": 6,
+      "feedback": "",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 7,
+      "feedback": "The line is a bit unclear. Consider rephrasing to clearly state the number of students taught and the specific math subjects.",
+      "type": "improvement",
+      "improved_text": ""
+    },
+    {
+      "line_id": 8,
+      "feedback": "The line could be stronger. Consider adding more detail about the spreadsheet grade tracker's features or impact.",
+      "type": "improvement",
+      "improved_text": "Built a spreadsheet grade tracker used by the whole department to streamline grading processes"
+    },
+    {
+      "line_id": 9,
+      "feedback": "The line could be clearer. Consider rephrasing to highlight the coding club's focus or the programming languages used.",
+      "type": "improvement",
+      "improved_text": "Ran an after-school coding club for students to learn Python and Scratch programming"
+    },
+    {
+      "line_id": 10,
+      "feedback": "The line could be stronger. Consider adding more detail about the tutoring coordinator role or the impact of scheduling 40 tutors.",
+      "type": "improvement",
+      "improved_text": ""
+    },
+    {
+      "line_id": 11,
+      "feedback": "",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 13,
+      "feedback": "More detail about the project would be helpful",
+      "type": "improvement",
+      "improved_text": "Built a React app for saving family recipes, utilizing React hooks and localStorage for a seamless user experience."
+    },
+    {
+      "line_id": 14,
+      "feedback": "This line is already relevant to the job description",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 15,
+      "feedback": "The job description mentions building user interfaces and fixing bugs, but there's no mention of project management or team collaboration",
+      "type": "missing",
+      "improved_text": ""
+    },
+    {
+      "line_id": 17,
+      "feedback": "Consider adding relevant technologies used",
+      "type": "improvement",
+      "improved_text": "JavaScript, React, HTML, CSS, Python, Git, utilizing React hooks and localStorage for a seamless user experience."
+    },
+    {
+      "line_id": 19,
+      "feedback": "A specific institution or certification would be more impressive",
+      "type": "improvement",
+      "improved_text": "Completed a Web Development Certificate program at Buffalo State University."
+    },
+    {
+      "line_id": 20,
+      "feedback": "A more relevant degree or field of study would be more impressive",
+      "type": "improvement",
+      "improved_text": "Bachelor of Arts in Mathematics, SUNY Geneseo."
+    }
+  ],
+  "resume_lines": [
+    {
+      "id": 0,
+      "text": "Dana Whitfield"
+    },
+    {
+      "id": 1,
+      "text": "dana.whitfield@example.com | (716) 555-0198 | Buffalo, NY"
+    },
+    {
+      "id": 2,
+      "text": "SUMMARY"
+    },
+    {
+      "id": 3,
+      "text": "High school math teacher moving into software development."
+    },
+    {
+      "id": 4,
+      "text": "Completed a part-time web development certificate in 2024."
+    },
+    {
+      "id": 5,
+      "text": "EXPERIENCE"
+    },
+    {
+      "id": 6,
+      "text": "Mathematics Teacher, Kenmore West High School (2017 - Present)"
+    },
+    {
+      "id": 7,
+      "text": "Taught algebra and statistics to classes of 28 students"
+    },
+    {
+      "id": 8,
+      "text": "Built a spreadsheet grade tracker used by the whole department"
+    },
+    {
+      "id": 9,
+      "text": "Ran an after-school coding club using Scratch and Python"
+    },
+    {
+      "id": 10,
+      "text": "Tutoring Coordinator, Buffalo Learning Center (2015 - 2017)"
+    },
+    {
+      "id": 11,
+      "text": "Scheduled 40 tutors across three locations each week"
+    },
+    {
+      "id": 12,
+      "text": "PROJECTS"
+    },
+    {
+      "id": 13,
+      "text": "Recipe Box - React app for saving family recipes"
+    },
+    {
+      "id": 14,
+      "text": "Uses React hooks and localStorage, deployed on Netlify"
+    },
+    {
+      "id": 15,
+      "text": "Gradebook CLI - Python tool for calculating weighted averages"
+    },
+    {
+      "id": 16,
+      "text": "SKILLS"
+    },
+    {
+      "id": 17,
+      "text": "JavaScript, React, HTML, CSS, Python, Git"
+    },
+    {
+      "id": 18,
+      "text": "EDUCATION"
+    },
+    {
+      "id": 19,
+      "text": "Web Development Certificate, Buffalo State, 2024"
+    },
+    {
+      "id": 20,
+      "text": "B.A. Mathematics, SUNY Geneseo, 2015"
+    }
+  ],
+  "extracted_resume_text": "Dana Whitfield\ndana.whitfield@example.com | (716) 555-0198 | Buffalo, NY\nSUMMARY\nHigh school math teacher moving into software development.\nCompleted a part-time web development certificate in 2024.\nEXPERIENCE\nMathematics Teacher, Kenmore West High School (2017 - Present)\n- Taught algebra and statistics to classes of 28 students\n- Built a spreadsheet grade tracker used by the whole department\n- Ran an after-school coding club using Scratch and Python\nTutoring Coordinator, Buffalo Learning Center (2015 - 2017)\n- Scheduled 40 tutors across three locations each week\nPROJECTS\nRecipe Box - React app for saving family recipes\n- Uses React hooks and localStorage, deployed on Netlify\nGradebook CLI - Python tool for calculating weighted averages\nSKILLS\nJavaScript, React, HTML, CSS, Python, Git\nEDUCATION\nWeb Development Certificate, Buffalo State, 2024\nB.A. Mathematics, SUNY Geneseo, 2015\n\n",
+  "focus_sections": ""
+}

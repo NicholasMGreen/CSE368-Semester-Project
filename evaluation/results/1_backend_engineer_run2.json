@@ -1,0 +1,197 @@
+{
+  "overall_assessment": "Jordan Alvarez has strong experience in building REST APIs, containerizing services, and optimizing SQL database schemas, making him a strong candidate for the backend software engineer position. However, the exact match between his experience and the job requirements is limited due to the lack of FastAPI or Django experience. With some adjustments, he could further tailor his application to better match the job requirements.",
+  "match_score": 80,
+  "matched_skills": [
+    "containerization",
+    "sql database optimization",
+    "python experience"
+  ],
+  "missing_skills": [
+    "fastapi experience",
+    "django experience",
+    "caching and performance tuning"
+  ],
+  "experience_feedback": "Jordan's experience in building and maintaining FastAPI endpoints and containerizing services with Docker aligns well with the job requirements. However, the job description specifically mentions experience with caching and performance tuning, which is not explicitly mentioned in his experience.",
+  "recommendations": [
+    "Consider adding FastAPI or Django experience to the resume to better match the job requirements, and provide specific examples of caching and performance tuning techniques used in previous projects.",
+    "keywords): ["
+  ],
+  "annotations": [
+    {
+      "line_id": 4,
+      "feedback": "The job description requires 3+ years of professional Python experience.",
+      "type": "improvement",
+      "improved_text": ""
+    },
+    {
+      "line_id": 6,
+      "feedback": "The job description does not specify the company or industry.",
+      "type": "missing",
+      "improved_text": ""
+    },
+    {
+      "line_id": 7,
+      "feedback": "The line already supports the job description",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 8,
+      "feedback": "The line could be stronger by specifying the exact metrics.",
+      "type": "improvement",
+      "improved_text": ""
+    },
+    {
+      "line_id": 9,
+      "feedback": "The line already supports the job description",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 10,
+      "feedback": "The line already supports the job description",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 11,
+      "feedback": "The line already supports the job description",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 12,
+      "feedback": "The job description does not specify the company or previous experience.",
+      "type": "missing",
+      "improved_text": ""
+    },
+    {
+      "line_id": 13,
+      "feedback": "Consider adding the number of small businesses to make the impact clearer",
+      "type": "improvement",
+      "improved_text": ""
+    },
+    {
+      "line_id": 14,
+      "feedback": "Consider adding the range of improvement (e.g., from 40% to 85% coverage)",
+      "type": "improvement",
+      "improved_text": ""
+    },
+    {
+      "line_id": 16,
+      "feedback": "Consider adding the description of the React map frontend",
+      "type": "improvement",
+      "improved_text": "TrailFinder - A Flask API with a React map frontend"
+    },
+    {
+      "line_id": 17,
+      "feedback": "Consider adding more context about the data being ingested",
+      "type": "improvement",
+      "improved_text": ""
+    },
+    {
+      "line_id": 19,
+      "feedback": "",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 21,
+      "feedback": "Consider adding the degree of the Computer Science program or the university name",
+      "type": "missing",
+      "improved_text": ""
+    }
+  ],
+  "resume_lines": [
+    {
+      "id": 0,
+      "text": "Jordan Alvarez"
+    },
+    {
+      "id": 1,
+      "text": "jordan.alvarez@example.com | (716) 555-0142 | Buffalo, NY"
+    },
+    {
+      "id": 2,
+      "text": "github.com/jalvarez"
+    },
+    {
+      "id": 3,
+      "text": "SUMMARY"
+    },
+    {
+      "id": 4,
+      "text": "Backend engineer with 4 years of experience building Python services."
+    },
+    {
+      "id": 5,
+      "text": "EXPERIENCE"
+    },
+    {
+      "id": 6,
+      "text": "Software Engineer, Northwind Logistics (2022 - Present)"
+    },
+    {
+      "id": 7,
+      "text": "Built 12 FastAPI endpoints serving 2 million requests per day"
+    },
+    {
+      "id": 8,
+      "text": "Cut average response time from 800ms to 190ms by adding caching"
+    },
+    {
+      "id": 9,
+      "text": "Designed PostgreSQL schemas for the shipment tracking product"
+    },
+    {
+      "id": 10,
+      "text": "Containerized services with Docker and deployed to AWS ECS"
+    },
+    {
+      "id": 11,
+      "text": "Set up GitHub Actions pipelines that run tests on every pull request"
+    },
+    {
+      "id": 12,
+      "text": "Junior Developer, Bluefin Software (2020 - 2022)"
+    },
+    {
+      "id": 13,
+      "text": "Maintained a Django application used by 300 small businesses"
+    },
+    {
+      "id": 14,
+      "text": "Wrote unit tests that raised coverage from 40% to 85%"
+    },
+    {
+      "id": 15,
+      "text": "PROJECTS"
+    },
+    {
+      "id": 16,
+      "text": "TrailFinder - Flask API with a React map frontend"
+    },
+    {
+      "id": 17,
+      "text": "Ingests OpenStreetMap data and caches results in Redis"
+    },
+    {
+      "id": 18,
+      "text": "SKILLS"
+    },
+    {
+      "id": 19,
+      "text": "Python, FastAPI, Django, Flask, SQL, PostgreSQL, Docker, AWS, Git"
+    },
+    {
+      "id": 20,
+      "text": "EDUCATION"
+    },
+    {
+      "id": 21,
+      "text": "B.S. Computer Science, University at Buffalo, 2020"
+    }
+  ],
+  "extracted_resume_text": "Jordan Alvarez\njordan.alvarez@example.com | (716) 555-0142 | Buffalo, NY\ngithub.com/jalvarez\nSUMMARY\nBackend engineer with 4 years of experience building Python services.\nEXPERIENCE\nSoftware Engineer, Northwind Logistics (2022 - Present)\n- Built 12 FastAPI endpoints serving 2 million requests per day\n- Cut average response time from 800ms to 190ms by adding caching\n- Designed PostgreSQL schemas for the shipment tracking product\n- Containerized services with Docker and deployed to AWS ECS\n- Set up GitHub Actions pipelines that run tests on every pull request\nJunior Developer, Bluefin Software (2020 - 2022)\n- Maintained a Django application used by 300 small businesses\n- Wrote unit tests that raised coverage from 40% to 85%\nPROJECTS\nTrailFinder - Flask API with a React map frontend\n- Ingests OpenStreetMap data and caches results in Redis\nSKILLS\nPython, FastAPI, Django, Flask, SQL, PostgreSQL, Docker, AWS, Git\nEDUCATION\nB.S. Computer Science, University at Buffalo, 2020\n\n",
+  "focus_sections": ""
+}

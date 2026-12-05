@@ -1,0 +1,208 @@
+{
+  "overall_assessment": "Marcus Chen has extensive experience in software engineering, but may not be the best fit for this entry-level position due to the significant gap in his experience.",
+  "match_score": 20,
+  "matched_skills": [
+    "Python",
+    "SQL",
+    "Git"
+  ],
+  "missing_skills": [
+    "Flask or Django",
+    "Docker",
+    "AWS",
+    "Data structures and algorithms"
+  ],
+  "experience_feedback": "Chen has 14 years of experience, which is much more than what the job description asks for. However, this experience is more aligned with senior-level positions.",
+  "recommendations": [
+    "Remove the senior software engineer experience from the work experience section as it is not relevant to this entry-level position.",
+    "Highlight the junior engineers Chen mentored in the work experience section to show his ability to collaborate and lead junior engineers.",
+    "The job asks for Flask or Django. If you have used it, add a bullet showing where; if not, treat it as a gap and highlight the closest related experience you do have."
+  ],
+  "keywords": [
+    "Python",
+    "SQL",
+    "Git",
+    "REST APIs",
+    "Data structures and algorithms",
+    "Cloud platforms"
+  ],
+  "guardrail_dropped_recommendations": [
+    {
+      "recommendation": "Emphasize Chen's experience with Python, SQL, and Git in the skills section to demonstrate his technical abilities.",
+      "unsupported_terms": [
+        "Git",
+        "SQL"
+      ]
+    }
+  ],
+  "annotations": [
+    {
+      "line_id": 3,
+      "feedback": "The line does not mention the desired programming languages or technologies for an entry-level software engineer.",
+      "type": "missing",
+      "improved_text": ""
+    },
+    {
+      "line_id": 5,
+      "feedback": "Consider starting with a stronger summary statement to capture the candidate's relevant experience.",
+      "type": "improvement",
+      "improved_text": "Results-driven software engineer with a strong foundation in Python and a proven track record of delivering high-quality solutions."
+    },
+    {
+      "line_id": 6,
+      "feedback": "Emphasize the skills gained from leading a team and rebuilding the billing platform.",
+      "type": "improvement",
+      "improved_text": "Led a team of 9 engineers to rebuild the billing platform, developing strong project management and leadership skills."
+    },
+    {
+      "line_id": 7,
+      "feedback": "Quantify the success of migrating 140 services from EC2 to Kubernetes.",
+      "type": "improvement",
+      "improved_text": "Migrated 140 services from EC2 to Kubernetes, resulting in improved efficiency and scalability."
+    },
+    {
+      "line_id": 8,
+      "feedback": "Consider providing more context about the impact of the internal design review process.",
+      "type": "improvement",
+      "improved_text": "Developed and implemented an internal design review process that improved software quality and reduced errors."
+    },
+    {
+      "line_id": 9,
+      "feedback": "Quantify the number of junior engineers promoted under your mentorship.",
+      "type": "improvement",
+      "improved_text": "Mentored 6 junior engineers, 4 of whom were promoted to senior software engineer positions."
+    },
+    {
+      "line_id": 10,
+      "feedback": "Consider emphasizing the skills gained from owning the Python service layer handling payments.",
+      "type": "improvement",
+      "improved_text": "Owned and maintained the Python service layer for handling payments, ensuring seamless transaction processing."
+    },
+    {
+      "line_id": 11,
+      "feedback": "Consider providing more context about the role and responsibilities of owning the Python service layer.",
+      "type": "improvement",
+      "improved_text": "Handled payments and transactions using Python, utilizing strong problem-solving skills and attention to detail."
+    },
+    {
+      "line_id": 12,
+      "feedback": "Consider being more specific about the technologies used, e.g. cloud provider",
+      "type": "improvement",
+      "improved_text": "Reduced cloud spend by 31% through rightsizing and autoscaling on AWS"
+    },
+    {
+      "line_id": 13,
+      "feedback": "",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 14,
+      "feedback": "Mention what kind of network monitoring it was for (e.g., financial, healthcare)",
+      "type": "missing",
+      "improved_text": ""
+    },
+    {
+      "line_id": 16,
+      "feedback": "",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 18,
+      "feedback": "",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 19,
+      "feedback": "",
+      "type": "match",
+      "improved_text": ""
+    }
+  ],
+  "resume_lines": [
+    {
+      "id": 0,
+      "text": "Marcus Chen"
+    },
+    {
+      "id": 1,
+      "text": "marcus.chen@example.com | (716) 555-0177 | Buffalo, NY"
+    },
+    {
+      "id": 2,
+      "text": "SUMMARY"
+    },
+    {
+      "id": 3,
+      "text": "Staff engineer with 14 years of experience leading platform teams."
+    },
+    {
+      "id": 4,
+      "text": "EXPERIENCE"
+    },
+    {
+      "id": 5,
+      "text": "Staff Software Engineer, Teradyne Systems (2018 - Present)"
+    },
+    {
+      "id": 6,
+      "text": "Led a team of 9 engineers rebuilding the billing platform"
+    },
+    {
+      "id": 7,
+      "text": "Migrated 140 services from EC2 to Kubernetes over 18 months"
+    },
+    {
+      "id": 8,
+      "text": "Wrote the internal design review process now used company wide"
+    },
+    {
+      "id": 9,
+      "text": "Mentored 6 junior engineers, 4 of whom were promoted"
+    },
+    {
+      "id": 10,
+      "text": "Senior Software Engineer, Teradyne Systems (2013 - 2018)"
+    },
+    {
+      "id": 11,
+      "text": "Owned the Python service layer handling payments"
+    },
+    {
+      "id": 12,
+      "text": "Reduced cloud spend by 31% through rightsizing and autoscaling"
+    },
+    {
+      "id": 13,
+      "text": "Software Engineer, Lattice Networks (2010 - 2013)"
+    },
+    {
+      "id": 14,
+      "text": "Built REST APIs in Python and Java for network monitoring"
+    },
+    {
+      "id": 15,
+      "text": "SKILLS"
+    },
+    {
+      "id": 16,
+      "text": "Python, Go, Java, Kubernetes, AWS, Terraform, PostgreSQL, Kafka"
+    },
+    {
+      "id": 17,
+      "text": "EDUCATION"
+    },
+    {
+      "id": 18,
+      "text": "M.S. Computer Science, Rensselaer Polytechnic Institute, 2010"
+    },
+    {
+      "id": 19,
+      "text": "B.S. Computer Engineering, Rensselaer Polytechnic Institute, 2008"
+    }
+  ],
+  "extracted_resume_text": "Marcus Chen\nmarcus.chen@example.com | (716) 555-0177 | Buffalo, NY\nSUMMARY\nStaff engineer with 14 years of experience leading platform teams.\nEXPERIENCE\nStaff Software Engineer, Teradyne Systems (2018 - Present)\n- Led a team of 9 engineers rebuilding the billing platform\n- Migrated 140 services from EC2 to Kubernetes over 18 months\n- Wrote the internal design review process now used company wide\n- Mentored 6 junior engineers, 4 of whom were promoted\nSenior Software Engineer, Teradyne Systems (2013 - 2018)\n- Owned the Python service layer handling payments\n- Reduced cloud spend by 31% through rightsizing and autoscaling\nSoftware Engineer, Lattice Networks (2010 - 2013)\n- Built REST APIs in Python and Java for network monitoring\nSKILLS\nPython, Go, Java, Kubernetes, AWS, Terraform, PostgreSQL, Kafka\nEDUCATION\nM.S. Computer Science, Rensselaer Polytechnic Institute, 2010\nB.S. Computer Engineering, Rensselaer Polytechnic Institute, 2008\n\n",
+  "focus_sections": ""
+}
