@@ -9,12 +9,12 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ isVisible }) => {
   const [progress, setProgress] = useState(0);
 
   const tips = [
-    "Analyzing your resume against the job description...",
-    "Extracting key skills and experience...",
-    "Identifying matches and gaps...",
-    "Generating personalized recommendations...",
-    "Crafting improvement suggestions...",
-    "Almost there! Finalizing your feedback..."
+    "Reading your resume and the job description…",
+    "Picking out skills and experience…",
+    "Finding matches and gaps…",
+    "Writing recommendations…",
+    "Reviewing your resume line by line…",
+    "Finishing your feedback…"
   ];
 
   useEffect(() => {
@@ -58,7 +58,7 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ isVisible }) => {
           </svg>
         </div>
 
-        <h2 className="loading-title">Analyzing Your Resume</h2>
+        <h2 className="loading-title">Reviewing your resume</h2>
 
         <div className="loading-tip">
           {tips.map((tip, index) => (
@@ -80,7 +80,7 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ isVisible }) => {
           </div>
         </div>
 
-        <p className="loading-subtext">This may take 30-60 seconds for OCR-based PDFs</p>
+        <p className="loading-subtext">This usually takes 30 to 60 seconds. Scanned PDFs take longer.</p>
       </div>
 
       <style>{`
@@ -90,8 +90,8 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ isVisible }) => {
           left: 0;
           right: 0;
           bottom: 0;
-          background: rgba(15, 23, 42, 0.8);
-          backdrop-filter: blur(12px);
+          background: var(--color-scrim);
+          backdrop-filter: blur(4px);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -109,9 +109,9 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ isVisible }) => {
         }
 
         .loading-content {
-          background: white;
-          padding: 56px 72px;
-          border-radius: var(--radius-xl);
+          background: var(--color-surface);
+          padding: 48px 64px;
+          border-radius: var(--radius-lg);
           text-align: center;
           max-width: 540px;
           box-shadow: var(--shadow-lg);
@@ -140,7 +140,7 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ isVisible }) => {
           height: 76%;
           top: 12%;
           left: 12%;
-          border-top-color: var(--accent);
+          border-top-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
           animation-delay: -0.4s;
         }
 
@@ -149,7 +149,7 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ isVisible }) => {
           height: 52%;
           top: 24%;
           left: 24%;
-          border-top-color: var(--accent-light);
+          border-top-color: color-mix(in srgb, var(--color-accent) 25%, transparent);
           animation-delay: -0.8s;
         }
 
@@ -163,11 +163,10 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ isVisible }) => {
         }
 
         .loading-title {
-          font-size: 1.75rem;
+          font-size: var(--text-2xl);
           font-weight: 600;
-          color: var(--on-surface);
+          color: var(--color-ink);
           margin: 0 0 20px 0;
-          letter-spacing: -0.02em;
         }
 
         .loading-tip {
@@ -210,23 +209,15 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ isVisible }) => {
 
         .progress-fill {
           height: 100%;
-          background: linear-gradient(90deg, var(--accent-dark), var(--primary), var(--accent-light));
-          background-size: 200% 100%;
+          background: var(--color-accent);
           border-radius: 999px;
-          transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-          animation: shimmer 2.5s ease-in-out infinite;
-        }
-
-        @keyframes shimmer {
-          0%, 100% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
+          transition: width 0.4s var(--ease-out);
         }
 
         .loading-subtext {
           font-size: 0.85rem;
-          color: var(--on-surface-variant);
+          color: var(--color-ink-subtle);
           margin: 0;
-          font-weight: 500;
         }
 
         @media (max-width: 600px) {

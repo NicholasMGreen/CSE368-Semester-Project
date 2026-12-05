@@ -1,7 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="8" fill="#059669"/>
-  <path d="M10 8h8l4 4v12a1 1 0 0 1-1 1H10a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" fill="#fff"/>
-  <path d="M18 8v4h4" fill="none" stroke="#047857" stroke-width="1.2"/>
-  <path d="M12 15h6M12 18h4" stroke="#059669" stroke-width="1.6" stroke-linecap="round"/>
-  <path d="M17.5 20.6l1.6 1.6 3.2-3.4" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Same mark as LogoMark in AppHeader.tsx. Browsers load favicons outside the
+       page, so CSS variables don't work here: these are the Paper and Ink accent
+       and accent-hover colours from src/styles/tokens.css. Change both together.
+       XML comments can't contain a double hyphen, so don't paste token names here. -->
+  <rect width="32" height="32" rx="8" fill="#1d3a8a"/>
+  <path d="M10 8h8l4 4v12a1 1 0 0 1-1 1H10a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" fill="#ffffff"/>
+  <path d="M18 8v4h4" fill="none" stroke="#172e6e" stroke-width="1.2"/>
+  <path d="M12 15h6M12 18h4" stroke="#1d3a8a" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M17.5 20.6l1.6 1.6 3.2-3.4" fill="none" stroke="#1d3a8a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

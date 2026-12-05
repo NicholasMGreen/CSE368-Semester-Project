@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import AiLabel from './AiLabel';
 
 interface ScoreSummaryProps {
   score: number;
@@ -141,7 +142,7 @@ const ScoreSummary: React.FC<ScoreSummaryProps> = ({
         </div>
         <div className="score-intro">
           <div className="score-heading">
-            <span className="score-label">Match score</span>
+            <span className="score-label">Match score<AiLabel /></span>
             <span className={`score-band ${band.className}`}>{band.label}</span>
           </div>
           <p className="score-oneliner">
@@ -168,7 +169,7 @@ const ScoreSummary: React.FC<ScoreSummaryProps> = ({
       </div>
 
       <div className="overall-assessment">
-        <h3>Overall Assessment</h3>
+        <h3>Overall assessment<AiLabel /></h3>
         <p>{assessment || 'No overall assessment was returned.'}</p>
       </div>
 
@@ -322,11 +323,11 @@ const ScoreSummary: React.FC<ScoreSummaryProps> = ({
           border-radius: 50%;
           display: grid;
           place-items: center;
-          background: conic-gradient(var(--ring-color) calc(var(--score) * 1%), #e5ece9 0);
+          background: conic-gradient(var(--ring-color) calc(var(--score) * 1%), var(--color-rule) 0);
         }
-        .score-ring.band-strong { --ring-color: #059669; }
-        .score-ring.band-some { --ring-color: #d97706; }
-        .score-ring.band-low { --ring-color: #dc2626; }
+        .score-ring.band-strong { --ring-color: var(--color-good); }
+        .score-ring.band-some { --ring-color: var(--color-warn); }
+        .score-ring.band-low { --ring-color: var(--color-bad); }
         .score-ring-inner {
           width: 90px;
           height: 90px;
@@ -337,7 +338,7 @@ const ScoreSummary: React.FC<ScoreSummaryProps> = ({
           align-items: center;
           justify-content: center;
         }
-        .score-value { font-size: 2.2rem; font-weight: 700; color: var(--on-surface); line-height: 1; }
+        .score-value { font-family: var(--font-display); font-size: 2.4rem; font-weight: 600; color: var(--color-ink); line-height: 1; }
         .score-out-of { font-size: 0.78rem; color: var(--on-surface-variant); margin-top: 2px; }
         .score-heading { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
         .score-label {
@@ -348,9 +349,9 @@ const ScoreSummary: React.FC<ScoreSummaryProps> = ({
           color: var(--on-surface-variant);
         }
         .score-band { padding: 2px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; }
-        .score-band.band-strong { background: #e6f4ea; color: #047857; }
-        .score-band.band-some { background: #fef3c7; color: #92400e; }
-        .score-band.band-low { background: #fce8e6; color: #b91c1c; }
+        .score-band.band-strong { background: var(--color-good-soft); color: var(--color-good); }
+        .score-band.band-some { background: var(--color-warn-soft); color: var(--color-warn); }
+        .score-band.band-low { background: var(--color-bad-soft); color: var(--color-bad); }
         .score-oneliner { margin: 6px 0 0; font-size: 1.02rem; line-height: 1.5; }
 
         .score-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -362,7 +363,7 @@ const ScoreSummary: React.FC<ScoreSummaryProps> = ({
           padding: 14px 16px;
           border: 1px solid var(--outline);
           border-radius: var(--radius-m);
-          background: #f8faf9;
+          background: var(--color-paper);
           color: var(--on-surface);
           text-align: left;
           font: inherit;
@@ -400,7 +401,7 @@ const ScoreSummary: React.FC<ScoreSummaryProps> = ({
           color: var(--on-surface);
           box-shadow: var(--shadow-lg);
         }
-        .score-dialog::backdrop { background: rgba(15, 23, 42, 0.45); }
+        .score-dialog::backdrop { background: var(--color-scrim); }
         .score-dialog[open] { animation: dialog-in 0.16s ease-out; }
         @keyframes dialog-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
         .dialog-body { padding: 22px 24px 24px; }
@@ -417,7 +418,7 @@ const ScoreSummary: React.FC<ScoreSummaryProps> = ({
           line-height: 1;
           cursor: pointer;
         }
-        .dialog-close:hover { background: #eef2f0; color: var(--on-surface); }
+        .dialog-close:hover { background: var(--color-sunken); color: var(--on-surface); }
         .dialog-close:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
         .dialog-nav {
           display: inline-flex;
@@ -425,7 +426,7 @@ const ScoreSummary: React.FC<ScoreSummaryProps> = ({
           margin: 16px 0 18px;
           padding: 4px;
           border-radius: var(--radius-m);
-          background: #eef2f0;
+          background: var(--color-sunken);
         }
         .dialog-nav button {
           padding: 6px 12px;
@@ -486,10 +487,10 @@ const ScoreSummary: React.FC<ScoreSummaryProps> = ({
 
         .dialog-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
         .compare-col { padding: 12px 14px; border-radius: var(--radius-m); }
-        .compare-col.sees { background: #e6f4ea; }
-        .compare-col.misses { background: #f1f5f4; }
+        .compare-col.sees { background: var(--color-good-soft); }
+        .compare-col.misses { background: var(--color-sunken); }
         .compare-col h4 { margin: 0 0 6px; font-size: 0.88rem; }
-        .compare-col.sees h4 { color: #047857; }
+        .compare-col.sees h4 { color: var(--color-good); }
         .compare-col ul { margin: 0; padding-left: 18px; font-size: 0.9rem; }
         .score-dialog .compare-col li { margin-bottom: 4px; }
 
@@ -513,8 +514,8 @@ const ScoreSummary: React.FC<ScoreSummaryProps> = ({
         .run-axis-scale { display: flex; justify-content: space-between; }
         .run-axis-label { text-align: right; white-space: nowrap; }
         .run-label { color: var(--on-surface); }
-        .run-track { position: relative; height: 6px; border-radius: 3px; background: #e5ece9; }
-        .run-span { position: absolute; top: 0; bottom: 0; background: #fcd34d; border-radius: 3px; }
+        .run-track { position: relative; height: 6px; border-radius: 3px; background: var(--color-rule); }
+        .run-span { position: absolute; top: 0; bottom: 0; background: var(--color-warn-mark-strong); border-radius: 3px; }
         .run-dot {
           position: absolute;
           top: 50%;
@@ -522,7 +523,7 @@ const ScoreSummary: React.FC<ScoreSummaryProps> = ({
           height: 10px;
           margin: -5px 0 0 -5px;
           border-radius: 50%;
-          background: #b45309;
+          background: var(--color-warn);
           border: 2px solid var(--surface);
         }
         .run-values { white-space: nowrap; text-align: right; color: var(--on-surface-variant); font-variant-numeric: tabular-nums; }

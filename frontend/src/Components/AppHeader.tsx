@@ -33,7 +33,7 @@ const STATUS_TEXT: Record<ModelStatus, { label: string; detail: string }> = {
 const LogoMark: React.FC = () => (
   <svg className="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
     <rect width="32" height="32" rx="8" fill="var(--primary)" />
-    <path d="M10 8h8l4 4v12a1 1 0 0 1-1 1H10a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" fill="#fff" />
+    <path d="M10 8h8l4 4v12a1 1 0 0 1-1 1H10a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" fill="var(--color-surface)" />
     <path d="M18 8v4h4" fill="none" stroke="var(--primary-hover)" strokeWidth="1.2" />
     <path d="M12 15h6M12 18h4" stroke="var(--primary)" strokeWidth="1.6" strokeLinecap="round" />
     <path

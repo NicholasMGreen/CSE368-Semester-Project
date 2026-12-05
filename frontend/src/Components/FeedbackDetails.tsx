@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import type { Annotation } from '../types';
+import AiLabel from './AiLabel';
 
 // The feedback text and suggested rewrite for one line. Shared by the popover on
 // the resume and by the panel card for a line that couldn't be placed on the page.
@@ -23,7 +24,7 @@ const FeedbackDetails: React.FC<{ annotation: Annotation }> = ({ annotation }) =
       {annotation.improved_text && (
         <div className="details-rewrite">
           <div className="rewrite-header">
-            <span>Suggested rewrite</span>
+            <span>Suggested rewrite<AiLabel /></span>
             <button
               type="button"
               className="copy-button"
