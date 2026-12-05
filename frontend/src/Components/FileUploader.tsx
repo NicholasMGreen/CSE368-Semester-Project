@@ -1,4 +1,5 @@
-import React, { useRef } from 'react';
+import React, { useId, useRef, useState } from 'react';
+import { Icon } from './icons';
 
 interface FileUploaderProps {
   // The file the page is holding. The box shows this instead of tracking its own
@@ -6,96 +7,126 @@ interface FileUploaderProps {
   // page still held the old file, so Submit silently sent the previous resume.
   file: File | null;
   onFileSelect: (file: File | null) => void;
+  // What is being uploaded, e.g. "your resume". Used in the prompt and labels.
   label?: string;
+  // One line under the prompt, e.g. why PDF works best.
+  hint?: string;
+  // Lets the page point its own error message at this control.
+  describedBy?: string;
+  invalid?: boolean;
 }
 
-const FileUploader: React.FC<FileUploaderProps> = ({ file, onFileSelect, label = 'your resume' }) => {
-  const fileName = file?.name ?? null;
+const ACCEPTED = ['.pdf', '.docx', '.txt'];
+
+const formatSize = (bytes: number) =>
+  bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+
+const extensionOf = (name: string) => name.slice(name.lastIndexOf('.')).toLowerCase();
+
+const FileUploader: React.FC<FileUploaderProps> = ({
+  file,
+  onFileSelect,
+  label = 'your resume',
+  hint,
+  describedBy,
+  invalid,
+}) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [dragging, setDragging] = useState(false);
+  const [typeError, setTypeError] = useState('');
+  const errorId = useId();
+
+  const accept = (chosen: File | undefined) => {
+    if (!chosen) return;
+    if (!ACCEPTED.includes(extensionOf(chosen.name))) {
+      setTypeError(`${chosen.name} isn't a PDF, DOCX, or TXT file. Choose one of those.`);
+      return;
+    }
+    setTypeError('');
+    onFileSelect(chosen);
+  };
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const chosen = event.target.files?.[0];
-    // Cancelling the file picker keeps the current file; only the ✕ clears it.
-    if (chosen) onFileSelect(chosen);
+    // Cancelling the file picker keeps the current file; only Remove clears it.
+    accept(event.target.files?.[0]);
     // Reset so choosing the same file again still fires a change.
     event.target.value = '';
   };
 
-  const handleButtonClick = () => {
-    fileInputRef.current?.click();
+  const openPicker = () => fileInputRef.current?.click();
+
+  const onDrop = (event: React.DragEvent) => {
+    event.preventDefault();
+    setDragging(false);
+    accept(event.dataTransfer.files?.[0]);
   };
 
-  const handleClearFile = () => {
-    onFileSelect(null);
-    if (fileInputRef.current) {
-      fileInputRef.current.value = '';
-    }
-  };
+  const describe = [describedBy, typeError ? errorId : ''].filter(Boolean).join(' ') || undefined;
 
   return (
-    <div className="file-uploader">
+    <div className="uploader">
       <input
         type="file"
-        accept=".pdf,.docx,.txt"
+        accept={ACCEPTED.join(',')}
         onChange={handleFileChange}
         ref={fileInputRef}
+        tabIndex={-1}
+        aria-hidden="true"
         style={{ display: 'none' }}
       />
-      <div 
-        className="upload-dropzone" 
-        onClick={handleButtonClick}
-      >
-        <div className="upload-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M11 15H13V9H16L12 5L8 9H11V15Z" fill="currentColor"/>
-            <path d="M20 18H4V11H2V18C2 19.103 2.897 20 4 20H20C21.103 20 22 19.103 22 18V11H20V18Z" fill="currentColor"/>
-          </svg>
-        </div>
-        <p>{fileName ? 'File selected' : `Click to upload ${label}`}</p>
-        <p className="upload-hint">PDF, DOCX, or TXT</p>
-      </div>
-      {fileName && (
-        <div className="file-info">
-          <span>{fileName}</span>
-          <button type="button" onClick={handleClearFile} className="clear-button">
-            ✕
+
+      {file ? (
+        <div className="file-chip">
+          <span className="file-chip-icon">
+            <Icon name="file" size={22} />
+          </span>
+          <span className="file-chip-text">
+            <span className="file-chip-name">{file.name}</span>
+            <span className="file-chip-meta">
+              {extensionOf(file.name).slice(1).toUpperCase()} · {formatSize(file.size)}
+            </span>
+          </span>
+          <button type="button" className="link-button" onClick={openPicker} aria-describedby={describe}>
+            Replace
+          </button>
+          <button
+            type="button"
+            className="icon-button"
+            onClick={() => onFileSelect(null)}
+            aria-label={`Remove ${file.name}`}
+          >
+            <Icon name="x" size={18} />
           </button>
         </div>
+      ) : (
+        <button
+          type="button"
+          className={`dropzone ${dragging ? 'dragging' : ''} ${invalid ? 'invalid' : ''}`}
+          onClick={openPicker}
+          onDragOver={(event) => {
+            event.preventDefault();
+            setDragging(true);
+          }}
+          onDragLeave={() => setDragging(false)}
+          onDrop={onDrop}
+          aria-describedby={describe}
+        >
+          <span className="dropzone-icon">
+            <Icon name="upload" size={22} />
+          </span>
+          <span className="dropzone-title">
+            Drop {label} here, or <span className="dropzone-browse">browse</span>
+          </span>
+          <span className="dropzone-hint">{hint ?? 'PDF, DOCX, or TXT'}</span>
+        </button>
       )}
-      <style>{`
-        .upload-dropzone {
-          border: 2px dashed var(--outline);
-          border-radius: var(--radius-m);
-          padding: 40px 20px;
-          text-align: center;
-          cursor: pointer;
-          transition: all 0.2s;
-          background: #f8f9fa;
-        }
-        .upload-dropzone:hover {
-          border-color: var(--primary);
-          background: rgba(26, 115, 232, 0.04);
-        }
-        .upload-icon {
-          color: var(--primary);
-          margin-bottom: 12px;
-        }
-        .upload-icon svg {
-          width: 48px;
-          height: 48px;
-        }
-        .upload-dropzone p {
-          margin: 0;
-          color: var(--on-surface);
-          font-weight: 500;
-        }
-        .upload-hint {
-          font-size: 0.85rem;
-          color: var(--on-surface-variant) !important;
-          margin-top: 4px !important;
-          font-weight: 400 !important;
-        }
-      `}</style>
+
+      {typeError && (
+        <p className="field-error" id={errorId} role="alert">
+          <Icon name="alert" size={16} />
+          {typeError}
+        </p>
+      )}
     </div>
   );
 };

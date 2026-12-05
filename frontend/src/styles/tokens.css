@@ -1,0 +1,122 @@
+/*
+ * Paper and Ink: the design system for the AI Resume Reviewer.
+ *
+ * The idea: a careful editor reading your document. Warm paper surfaces, ink
+ * text, one ink-blue accent for actions, serif display type for headings and a
+ * plain sans for everything you read or type. Colour is used for meaning only:
+ * blue = act, olive = good, amber = could be stronger, red = missing or error.
+ *
+ * Components use these tokens, never raw hex values. The reference page for the
+ * system (colours, type, spacing, components) is published as an artifact.
+ */
+:root {
+  /* ---- Colour: surfaces ---- */
+  --color-paper: #faf8f3;          /* page background */
+  --color-surface: #ffffff;        /* cards, inputs, popovers */
+  --color-sunken: #f3efe6;         /* wells: drop zones, the PDF canvas */
+  --color-rule: #e7e2d8;           /* hairlines and input borders */
+  --color-rule-strong: #d6cfc2;    /* hover borders, dividers that must show */
+
+  /* ---- Colour: text ---- */
+  --color-ink: #1c1917;            /* primary text, 16:1 on paper */
+  --color-ink-muted: #57534e;      /* secondary text, 7:1 on paper */
+  --color-ink-subtle: #78716c;     /* captions and hints, 4.6:1 on paper */
+
+  /* ---- Colour: accent (actions, links, focus) ---- */
+  --color-accent: #1d3a8a;         /* ink blue, 10:1 on white */
+  --color-accent-hover: #172e6e;
+  --color-accent-soft: #e8edf8;    /* selected chips, soft buttons */
+  --color-on-accent: #ffffff;
+
+  /* ---- Colour: meaning ---- */
+  --color-good: #3f6212;           /* matched skills, "good as-is" */
+  --color-good-soft: #eef2e6;
+  --color-warn: #a35a06;           /* "could be stronger" */
+  --color-warn-soft: #fdf3e1;
+  --color-warn-mark: rgba(245, 180, 60, 0.38);  /* highlighter on the resume */
+  --color-bad: #b42318;            /* missing skills, errors */
+  --color-bad-soft: #fbeae8;
+  --color-bad-mark: rgba(240, 110, 100, 0.3);
+
+  /* ---- Type ---- */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+  --text-xs: 0.75rem;    /* 12px: labels, captions */
+  --text-sm: 0.875rem;   /* 14px: helper text, chips */
+  --text-base: 1rem;     /* 16px: body, inputs */
+  --text-lg: 1.125rem;   /* 18px: lead paragraphs */
+  --text-xl: 1.375rem;   /* 22px: section headings */
+  --text-2xl: 1.75rem;   /* 28px: page headings */
+  --text-3xl: 2.25rem;   /* 36px: hero heading */
+
+  --leading-tight: 1.2;
+  --leading-body: 1.6;
+
+  /* ---- Space: 4px grid ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ---- Shape ---- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Warm, low shadows: paper on a desk, not glass. */
+  --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.06);
+  --shadow-md: 0 4px 14px rgba(28, 25, 23, 0.08);
+  --shadow-lg: 0 18px 44px rgba(28, 25, 23, 0.16);
+
+  --focus-ring: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-accent);
+
+  /* ---- Motion ---- */
+  --dur-fast: 150ms;
+  --dur-base: 220ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* ---- Older names, mapped onto the system so existing pages follow it ---- */
+  --primary: var(--color-accent);
+  --primary-hover: var(--color-accent-hover);
+  --primary-light: var(--color-accent-soft);
+  --on-primary: var(--color-on-accent);
+  --accent: var(--color-accent);
+  --accent-dark: var(--color-accent-hover);
+  --accent-light: var(--color-accent-soft);
+  --surface: var(--color-surface);
+  --surface-elevated: var(--color-sunken);
+  --on-surface: var(--color-ink);
+  --on-surface-variant: var(--color-ink-muted);
+  --background: var(--color-paper);
+  --outline: var(--color-rule);
+  --outline-hover: var(--color-rule-strong);
+  --error: var(--color-bad);
+  --success: var(--color-good);
+  --warning: var(--color-warn);
+  --radius-s: var(--radius-sm);
+  --radius-m: var(--radius-md);
+  --radius-l: var(--radius-lg);
+  --radius-xl: 20px;
+  --shadow: var(--shadow-md);
+  --shadow-hover: var(--shadow-lg);
+  --sans: var(--font-sans);
+  --mono: var(--font-mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,7 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import type { Annotation, ResumeLine } from '../types';
 import { TYPE_LABELS } from '../types';
 import { scrollWithin } from './scrollWithin';
+import FeedbackDetails from './FeedbackDetails';
 
 interface FeedbackPanelProps {
   annotations: Annotation[];
@@ -16,6 +17,9 @@ interface FeedbackPanelProps {
 // Most actionable first, so the filter row reads in priority order.
 const FILTER_ORDER = ['improvement', 'missing', 'match'];
 
+// A compact list of every suggestion. The full feedback opens in a popover on
+// the resume itself; only lines that couldn't be found on the page expand here,
+// because they have no highlight to open a popover from.
 const FeedbackPanel: React.FC<FeedbackPanelProps> = ({
   annotations,
   lines,
@@ -26,7 +30,6 @@ const FeedbackPanel: React.FC<FeedbackPanelProps> = ({
   unplacedLineIds,
 }) => {
   const listRef = useRef<HTMLDivElement>(null);
-  const [copiedLine, setCopiedLine] = useState<number | null>(null);
   const textById = new Map(lines.map((line) => [line.id, line.text]));
   const unplaced = new Set(unplacedLineIds);
 
@@ -44,16 +47,6 @@ const FeedbackPanel: React.FC<FeedbackPanelProps> = ({
     const card = listRef.current?.querySelector(`[data-card-line="${activeLineId}"]`);
     scrollWithin(listRef.current, card, 'nearest');
   }, [activeLineId]);
-
-  const copyRewrite = async (lineId: number, text: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedLine(lineId);
-      window.setTimeout(() => setCopiedLine((current) => (current === lineId ? null : current)), 1500);
-    } catch {
-      // Clipboard access can be refused; the text is still selectable.
-    }
-  };
 
   return (
     <aside className="feedback-panel" aria-label="Line-by-line feedback">
@@ -87,8 +80,10 @@ const FeedbackPanel: React.FC<FeedbackPanelProps> = ({
               : 'All feedback types are hidden. Turn one on above.'}
           </p>
         )}
+        {shown.length > 0 && <p className="panel-hint">Click a highlight or a card to see the full feedback.</p>}
         {shown.map((anno) => {
           const active = anno.line_id === activeLineId;
+          const offPage = unplaced.has(anno.line_id);
           return (
             <div
               key={anno.line_id}
@@ -108,31 +103,18 @@ const FeedbackPanel: React.FC<FeedbackPanelProps> = ({
               <div className="card-type">
                 <span className="chip-dot" />
                 {TYPE_LABELS[anno.type] ?? anno.type}
-                {unplaced.has(anno.line_id) && (
+                {anno.improved_text && <span className="card-tag">Rewrite</span>}
+                {offPage && (
                   <span className="card-unplaced" title="This line couldn't be found on the PDF page">
                     not on page
                   </span>
                 )}
               </div>
               <blockquote className="card-quote">{textById.get(anno.line_id) ?? ''}</blockquote>
-              <p className="card-feedback">{anno.feedback}</p>
-              {anno.improved_text && (
-                <div className="card-rewrite">
-                  <div className="rewrite-header">
-                    <span>Suggested rewrite</span>
-                    <button
-                      type="button"
-                      className="copy-button"
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        copyRewrite(anno.line_id, anno.improved_text!);
-                      }}
-                    >
-                      {copiedLine === anno.line_id ? 'Copied' : 'Copy'}
-                    </button>
-                  </div>
-                  <p>{anno.improved_text}</p>
-                </div>
+              {active && offPage ? (
+                <FeedbackDetails key={anno.line_id} annotation={anno} />
+              ) : (
+                <p className="card-feedback">{anno.feedback}</p>
               )}
             </div>
           );

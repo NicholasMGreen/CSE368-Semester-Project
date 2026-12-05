@@ -25,7 +25,7 @@ main {
   top: 0;
   z-index: 50;
   width: 100%;
-  background: rgba(255, 255, 255, 0.86);
+  background: color-mix(in srgb, var(--color-paper) 88%, transparent);
   backdrop-filter: saturate(180%) blur(10px);
   -webkit-backdrop-filter: saturate(180%) blur(10px);
   border-bottom: 1px solid var(--outline);
@@ -57,8 +57,9 @@ main {
 
 .brand-name {
   font-size: 1.05rem;
-  font-weight: 650;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .header-actions {
@@ -88,10 +89,10 @@ main {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #94a3b8;
+  background: var(--color-ink-subtle);
 }
 
-.status-ok .status-dot { background: var(--success); box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15); }
+.status-ok .status-dot { background: var(--success); box-shadow: 0 0 0 3px var(--color-good-soft); }
 .status-model_missing .status-dot,
 .status-ollama_down .status-dot { background: var(--warning); }
 .status-backend_down .status-dot { background: var(--error); }
@@ -105,10 +106,10 @@ main {
 }
 
 .new-review-button {
-  height: 32px;
+  height: 34px;
   padding: 0 14px;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--radius-md);
   background: var(--primary);
   color: var(--on-primary);
   font-size: 0.85rem;
@@ -117,7 +118,7 @@ main {
 }
 
 .new-review-button:hover { background: var(--primary-hover); }
-.new-review-button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.new-review-button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 
 @media (max-width: 640px) {
   .app-header-inner { padding: 0 16px; }

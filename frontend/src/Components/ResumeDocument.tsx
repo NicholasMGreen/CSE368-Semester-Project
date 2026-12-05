@@ -1,10 +1,10 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import * as pdfjsLib from 'pdfjs-dist';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import type { Annotation, ResumeLine } from '../types';
 import { TYPE_LABELS } from '../types';
 import { locateLines, type HighlightRect, type PositionedItem } from './resumeMatching';
-import { scrollWithin } from './scrollWithin';
+import FeedbackDetails from './FeedbackDetails';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl;
 
@@ -15,6 +15,8 @@ interface ResumeDocumentProps {
   visibleTypes: Set<string>;
   activeLineId: number | null;
   onSelectLine: (lineId: number) => void;
+  // Closes the popover (clears the selected line).
+  onClearSelection: () => void;
   // Reports which annotated lines could not be placed on the page, so the
   // feedback panel can say so instead of pointing at nothing.
   onUnplaced: (lineIds: number[]) => void;
@@ -34,6 +36,21 @@ const isPdf = (file: File | null) =>
 const MAX_PAGE_WIDTH = 816;
 const PAGE_GUTTER = 64;
 
+// Space between the highlighted line and the popover, and from the canvas edges.
+const POPOVER_GAP = 10;
+const EDGE = 12;
+
+interface PopoverPosition {
+  lineId: number;
+  top: number;
+  left: number;
+  arrowLeft: number;
+  placement: 'below' | 'above';
+  // The highlighted line, in the same coordinates, for scrolling both into view.
+  anchorTop: number;
+  anchorBottom: number;
+}
+
 const ResumeDocument: React.FC<ResumeDocumentProps> = (props) => {
   const { file, lines, annotations, activeLineId } = props;
   const containerRef = useRef<HTMLDivElement>(null);
@@ -43,6 +60,9 @@ const ResumeDocument: React.FC<ResumeDocumentProps> = (props) => {
     isPdf(file) ? 'loading' : 'fallback',
   );
   const [fallbackReason, setFallbackReason] = useState('');
+  const popoverRef = useRef<HTMLDivElement>(null);
+  const [popover, setPopover] = useState<PopoverPosition | null>(null);
+  const scrolledFor = useRef<number | null>(null);
 
   const annotationByLine = useMemo(() => {
     const map = new Map<number, Annotation>();
@@ -159,12 +179,135 @@ const ResumeDocument: React.FC<ResumeDocumentProps> = (props) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [file, width, lines, annotationByLine]);
 
-  // Bring the selected line into view when it's picked from the feedback panel.
+  // Lines that have a highlight on screen. On the PDF that's whatever matched;
+  // the formatted text view shows every line.
+  const placedIds = useMemo(() => {
+    if (status === 'ready') return new Set(pages?.flatMap((page) => page.highlights.map((h) => h.lineId)));
+    if (status === 'fallback') return new Set(annotations.map((anno) => anno.line_id));
+    return new Set<number>();
+  }, [status, pages, annotations]);
+
+  // The popover steps through the feedback that is visible on the page, in order.
+  const sequence = useMemo(
+    () =>
+      annotations
+        .filter((anno) => props.visibleTypes.has(anno.type) && placedIds.has(anno.line_id))
+        .map((anno) => anno.line_id)
+        .sort((a, b) => a - b),
+    [annotations, props.visibleTypes, placedIds],
+  );
+  const activeAnno =
+    activeLineId !== null && sequence.includes(activeLineId) ? annotationByLine.get(activeLineId) : undefined;
+  const activeIndex = activeAnno ? sequence.indexOf(activeAnno.line_id) : -1;
+
+  // Place the popover under the highlighted line, or above it when there isn't
+  // room below. It lives inside the scrolling canvas, so it scrolls with the page.
+  const placePopover = useCallback(() => {
+    const canvas = containerRef.current;
+    const pop = popoverRef.current;
+    if (!canvas || !pop || !activeAnno) {
+      setPopover(null);
+      return;
+    }
+    const marks = canvas.querySelectorAll(`[data-hl-line="${activeAnno.line_id}"]`);
+    if (!marks.length) {
+      setPopover(null);
+      return;
+    }
+    const box = canvas.getBoundingClientRect();
+    const toCanvasY = (y: number) => y - box.top + canvas.scrollTop;
+    const toCanvasX = (x: number) => x - box.left + canvas.scrollLeft;
+    let top = Infinity;
+    let bottom = -Infinity;
+    let left = Infinity;
+    let right = -Infinity;
+    marks.forEach((mark) => {
+      const rect = mark.getBoundingClientRect();
+      top = Math.min(top, toCanvasY(rect.top));
+      bottom = Math.max(bottom, toCanvasY(rect.bottom));
+      left = Math.min(left, toCanvasX(rect.left));
+      right = Math.max(right, toCanvasX(rect.right));
+    });
+
+    // Measure against the pages, not the canvas, which the popover itself can stretch.
+    let contentBottom = 0;
+    canvas.querySelectorAll('.doc-page').forEach((page) => {
+      contentBottom = Math.max(contentBottom, toCanvasY(page.getBoundingClientRect().bottom));
+    });
+    const width = pop.offsetWidth;
+    const height = pop.offsetHeight;
+    const x = Math.max(EDGE, Math.min(left, canvas.clientWidth - width - EDGE));
+    let y = bottom + POPOVER_GAP;
+    let placement: PopoverPosition['placement'] = 'below';
+    if (y + height > contentBottom && top - POPOVER_GAP - height >= EDGE) {
+      y = top - POPOVER_GAP - height;
+      placement = 'above';
+    }
+    const arrowTarget = left + Math.min(28, (right - left) / 2);
+    setPopover({
+      lineId: activeAnno.line_id,
+      top: y,
+      left: x,
+      arrowLeft: Math.max(16, Math.min(arrowTarget - x, width - 16)),
+      placement,
+      anchorTop: top,
+      anchorBottom: bottom,
+    });
+  }, [activeAnno]);
+
+  useLayoutEffect(() => {
+    placePopover();
+  }, [placePopover, pages, status, width]);
+
+  // Scroll the canvas so the line and its popover are both visible, once per
+  // line opened (not again on every resize).
   useEffect(() => {
-    if (activeLineId === null) return;
-    const target = containerRef.current?.querySelector(`[data-line-id="${activeLineId}"]`);
-    scrollWithin(containerRef.current, target, 'center');
-  }, [activeLineId, status]);
+    const canvas = containerRef.current;
+    const pop = popoverRef.current;
+    if (!popover || !canvas || !pop) {
+      if (!activeAnno) scrolledFor.current = null;
+      return;
+    }
+    if (scrolledFor.current === popover.lineId) return;
+    scrolledFor.current = popover.lineId;
+    const blockTop = Math.min(popover.anchorTop, popover.top);
+    const blockBottom = Math.max(popover.anchorBottom, popover.top + pop.offsetHeight);
+    const margin = 16;
+    const viewTop = canvas.scrollTop;
+    const viewHeight = canvas.clientHeight;
+    if (blockTop >= viewTop + margin && blockBottom <= viewTop + viewHeight - margin) return;
+    const blockHeight = blockBottom - blockTop;
+    const target =
+      blockHeight + margin * 2 <= viewHeight ? blockTop - (viewHeight - blockHeight) / 2 : blockTop - margin;
+    canvas.scrollTo({ top: Math.max(0, target), behavior: 'smooth' });
+    pop.focus({ preventScroll: true });
+  }, [popover, activeAnno]);
+
+  // Escape or a click outside closes the popover. Clicks on other highlights and
+  // on panel cards are left alone: they open their own line instead.
+  useEffect(() => {
+    if (!activeAnno) return;
+    const lineId = activeAnno.line_id;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      props.onClearSelection();
+      containerRef.current?.querySelector<HTMLElement>(`[data-line-id="${lineId}"]`)?.focus();
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Element | null;
+      if (!target || popoverRef.current?.contains(target)) return;
+      if (target.closest('[data-hl-line], [data-line-id], [data-card-line]')) return;
+      props.onClearSelection();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
+    // props.onClearSelection is recreated each render; the listener only needs the latest line.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeAnno]);
 
   const highlightProps = (lineId: number) => {
     const anno = annotationByLine.get(lineId);
@@ -207,6 +350,7 @@ const ResumeDocument: React.FC<ResumeDocumentProps> = (props) => {
                 <div
                   key={`${lineId}-${rectIndex}`}
                   data-line-id={rectIndex === 0 ? lineId : undefined}
+                  data-hl-line={lineId}
                   className={hl.className}
                   title={hl.title}
                   role="button"
@@ -226,6 +370,53 @@ const ResumeDocument: React.FC<ResumeDocumentProps> = (props) => {
           {fallbackReason && <div className="doc-notice">{fallbackReason}</div>}
           <TextSheet lines={lines} highlightProps={highlightProps} onKey={onKey} />
         </>
+      )}
+
+      {activeAnno && (
+        <div
+          ref={popoverRef}
+          className={`line-popover type-${activeAnno.type} placement-${popover?.placement ?? 'below'}`}
+          role="dialog"
+          aria-label={`Feedback: ${TYPE_LABELS[activeAnno.type] ?? activeAnno.type}`}
+          tabIndex={-1}
+          style={{
+            top: popover?.top ?? 0,
+            left: popover?.left ?? 0,
+            // Rendered hidden first so it can be measured, then placed.
+            visibility: popover?.lineId === activeAnno.line_id ? 'visible' : 'hidden',
+          }}
+        >
+          <span className="popover-arrow" style={{ left: popover?.arrowLeft ?? 24 }} aria-hidden="true" />
+          <div className="popover-header">
+            <span className="chip-dot" aria-hidden="true" />
+            <span className="popover-type">{TYPE_LABELS[activeAnno.type] ?? activeAnno.type}</span>
+            <button type="button" className="popover-close" aria-label="Close" onClick={props.onClearSelection}>
+              ×
+            </button>
+          </div>
+          <FeedbackDetails key={activeAnno.line_id} annotation={activeAnno} />
+          {sequence.length > 1 && (
+            <div className="popover-footer">
+              <button
+                type="button"
+                onClick={() => props.onSelectLine(sequence[activeIndex - 1])}
+                disabled={activeIndex <= 0}
+              >
+                ‹ Previous
+              </button>
+              <span>
+                {activeIndex + 1} of {sequence.length}
+              </span>
+              <button
+                type="button"
+                onClick={() => props.onSelectLine(sequence[activeIndex + 1])}
+                disabled={activeIndex >= sequence.length - 1}
+              >
+                Next ›
+              </button>
+            </div>
+          )}
+        </div>
       )}
     </div>
   );
@@ -285,7 +476,14 @@ const TextSheet: React.FC<TextSheetProps> = ({ lines, highlightProps, onKey }) =
       {lines.map((line, index) => {
         const hl = highlightProps(line.id);
         const kind = kinds[index];
-        const content = <span className={hl.visible ? hl.className : undefined}>{line.text}</span>;
+        const content = (
+          <span
+            className={hl.visible ? hl.className : undefined}
+            data-hl-line={hl.visible ? line.id : undefined}
+          >
+            {line.text}
+          </span>
+        );
         const interactive = hl.visible
           ? {
               role: 'button',

@@ -22,6 +22,8 @@ export interface AnalysisResults {
   keywords: string[];
   annotations: Annotation[];
   resume_lines?: ResumeLine[];
+  // The Ollama model that produced the review, e.g. "llama3.2:3b".
+  model?: string;
   // Set by the reviewer page from extracted_resume_text, used as a fallback.
   originalText?: string;
   // The file the user uploaded, kept in the browser so the resume page can show
