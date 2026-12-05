@@ -1,23 +1,24 @@
-import React, { useState, useRef } from 'react';
+import React, { useRef } from 'react';
 
 interface FileUploaderProps {
+  // The file the page is holding. The box shows this instead of tracking its own
+  // copy: it used to reset to "Click to upload" after "Back to editor" while the
+  // page still held the old file, so Submit silently sent the previous resume.
+  file: File | null;
   onFileSelect: (file: File | null) => void;
   label?: string;
 }
 
-const FileUploader: React.FC<FileUploaderProps> = ({ onFileSelect, label = 'your resume' }) => {
-  const [fileName, setFileName] = useState<string | null>(null);
+const FileUploader: React.FC<FileUploaderProps> = ({ file, onFileSelect, label = 'your resume' }) => {
+  const fileName = file?.name ?? null;
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0] || null;
-    if (file) {
-      setFileName(file.name);
-      onFileSelect(file);
-    } else {
-      setFileName(null);
-      onFileSelect(null);
-    }
+    const chosen = event.target.files?.[0];
+    // Cancelling the file picker keeps the current file; only the ✕ clears it.
+    if (chosen) onFileSelect(chosen);
+    // Reset so choosing the same file again still fires a change.
+    event.target.value = '';
   };
 
   const handleButtonClick = () => {
@@ -25,7 +26,6 @@ const FileUploader: React.FC<FileUploaderProps> = ({ onFileSelect, label = 'your
   };
 
   const handleClearFile = () => {
-    setFileName(null);
     onFileSelect(null);
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
