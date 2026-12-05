@@ -739,6 +739,8 @@ async def analyze_resume(
         overview["resume_lines"] = resume_lines
         overview["extracted_resume_text"] = final_resume_text
         overview["focus_sections"] = focus_sections
+        # The results page names the model when it explains where the score came from.
+        overview["model"] = MODEL_NAME
         return overview
     except requests.exceptions.ConnectionError:
         # The most common setup problem, so say what to do instead of failing silently.

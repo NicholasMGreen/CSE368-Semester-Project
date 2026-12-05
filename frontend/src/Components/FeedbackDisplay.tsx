@@ -1,7 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import type { Annotation, AnalysisResults, ResumeLine } from '../types';
 import ResumeDocument from './ResumeDocument';
 import FeedbackPanel from './FeedbackPanel';
+import ScoreSummary from './ScoreSummary';
 
 // Kept so existing imports of the type from this file keep working.
 export type { AnalysisResults, ResumeLine } from '../types';
@@ -24,19 +25,33 @@ const toList = <T,>(value: unknown): T[] => {
 type Tab = 'overview' | 'resume';
 
 const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, onBack }) => {
-  const annotations = toList<Annotation>(results.annotations).filter(
-    (anno) => typeof anno?.line_id === 'number',
+  // Memoized: the resume viewer redraws the PDF whenever these change, and a new
+  // array on every render made it redraw in an endless loop (the image flickered
+  // or showed as broken).
+  const annotations = useMemo(
+    () => toList<Annotation>(results.annotations).filter((anno) => typeof anno?.line_id === 'number'),
+    [results.annotations],
   );
-  const lines = toList<ResumeLine>(results.resume_lines);
+  const lines = useMemo(() => toList<ResumeLine>(results.resume_lines), [results.resume_lines]);
+  const documentLines = useMemo(
+    () => (lines.length ? lines : resumeText.split('\n').filter(Boolean).map((text, id) => ({ id, text }))),
+    [lines, resumeText],
+  );
   const matchedSkills = toList<string>(results.matched_skills);
   const missingSkills = toList<string>(results.missing_skills);
   const recommendations = toList<string>(results.recommendations);
   const keywords = toList<string>(results.keywords);
 
   const [tab, setTab] = useState<Tab>('overview');
-  const tabsRef = useRef<HTMLDivElement>(null);
   const [activeLineId, setActiveLineId] = useState<number | null>(null);
   const [unplacedLineIds, setUnplacedLineIds] = useState<number[]>([]);
+  // Only store a new list when it actually differs, so reporting it can't
+  // trigger another render of the resume viewer.
+  const reportUnplaced = useCallback((ids: number[]) => {
+    setUnplacedLineIds((current) =>
+      current.length === ids.length && current.every((id, index) => id === ids[index]) ? current : ids,
+    );
+  }, []);
   // "Good as-is" starts hidden: it's the least useful and makes the page busy.
   const [visibleTypes, setVisibleTypes] = useState<Set<string>>(
     () => new Set(['improvement', 'missing']),
@@ -58,27 +73,28 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
     if (anno && !visibleTypes.has(anno.type)) toggleType(anno.type);
   };
 
-  // The resume view fills the window below the tabs, so line the tabs up with
-  // the top of the window when it opens.
-  useEffect(() => {
-    if (tab === 'resume') tabsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, [tab]);
+  // Both tabs start at the top of the page with the header in the same place, so
+  // switching never moves the title or tabs. The resume view is sized to fit the
+  // window from there, so it doesn't need the page scrolled to show it whole.
+  const showTab = (next: Tab) => {
+    setTab(next);
+    window.scrollTo({ top: 0 });
+  };
 
   const actionable = annotations.filter((anno) => anno.type !== 'match').length;
 
   return (
-    <div className={`feedback-display-container ${tab === 'resume' ? 'wide' : ''}`}>
+    <div className="feedback-display-container">
       <div className="feedback-header">
         <button className="back-button" onClick={onBack}>← Back to editor</button>
-        <h2>Resume Analysis Results</h2>
-      </div>
-
-      <div className="results-tabs" ref={tabsRef} role="tablist" aria-label="Results views">
+        <div className="feedback-title-row">
+          <h2>Resume Analysis Results</h2>
+          <div className="results-tabs" role="tablist" aria-label="Results views">
         <button
           role="tab"
           aria-selected={tab === 'overview'}
           className={tab === 'overview' ? 'active' : ''}
-          onClick={() => setTab('overview')}
+          onClick={() => showTab('overview')}
         >
           Overview
         </button>
@@ -86,28 +102,27 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
           role="tab"
           aria-selected={tab === 'resume'}
           className={tab === 'resume' ? 'active' : ''}
-          onClick={() => setTab('resume')}
+          onClick={() => showTab('resume')}
         >
           Resume
           {actionable > 0 && <span className="tab-badge">{actionable}</span>}
         </button>
+          </div>
+        </div>
       </div>
 
       {tab === 'overview' && (
         <div className="overview" role="tabpanel">
-          <section className="score-section">
-            <div className="score-circle">
-              <span className="score-value">{results.match_score}</span>
-              <span className="score-label">Match Score</span>
-            </div>
-            <div className="overall-assessment">
-              <h3>Overall Assessment</h3>
-              <p>{results.overall_assessment}</p>
-            </div>
-          </section>
+          <ScoreSummary
+            score={results.match_score}
+            assessment={results.overall_assessment}
+            model={results.model}
+            matchedCount={matchedSkills.length}
+            missingCount={missingSkills.length}
+          />
 
           {annotations.length > 0 && (
-            <button className="resume-cta" onClick={() => setTab('resume')}>
+            <button className="resume-cta" onClick={() => showTab('resume')}>
               <span>
                 <strong>{actionable} suggestion{actionable === 1 ? '' : 's'}</strong> marked on your resume
               </span>
@@ -160,12 +175,13 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
         <div className="resume-workspace" role="tabpanel">
           <ResumeDocument
             file={results.sourceFile ?? null}
-            lines={lines.length ? lines : resumeText.split('\n').filter(Boolean).map((text, id) => ({ id, text }))}
+            lines={documentLines}
             annotations={annotations}
             visibleTypes={visibleTypes}
             activeLineId={activeLineId}
             onSelectLine={selectLine}
-            onUnplaced={setUnplacedLineIds}
+            onClearSelection={() => setActiveLineId(null)}
+            onUnplaced={reportUnplaced}
           />
           <FeedbackPanel
             annotations={annotations}
@@ -182,11 +198,10 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
       <style>{`
         .feedback-display-container {
           width: 100%;
-          max-width: 1100px;
+          max-width: 1200px;
           margin: 0 auto 32px;
           text-align: left;
         }
-        .feedback-display-container.wide { max-width: 1200px; }
         .feedback-header {
           display: flex;
           flex-direction: column;
@@ -195,6 +210,14 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
           margin-bottom: 20px;
         }
         .feedback-header h2 { margin: 0; }
+        .feedback-title-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 12px 24px;
+          width: 100%;
+        }
         .back-button {
           background: none;
           border: none;
@@ -212,8 +235,6 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
           display: inline-flex;
           gap: 4px;
           padding: 4px;
-          margin-bottom: 24px;
-          scroll-margin-top: 76px; /* below the 60px sticky header */
           background: #eef2f0;
           border-radius: var(--radius-m);
         }
@@ -263,21 +284,6 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
           box-shadow: var(--shadow);
         }
         .overview section h3 { margin-top: 0; }
-        .score-section { display: flex; align-items: center; gap: 32px; }
-        .score-circle {
-          width: 120px;
-          height: 120px;
-          border-radius: 50%;
-          border: 8px solid var(--primary);
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          flex-shrink: 0;
-        }
-        .score-value { font-size: 2.5rem; font-weight: 700; color: var(--primary); line-height: 1; }
-        .score-label { font-size: 0.75rem; text-transform: uppercase; color: var(--on-surface-variant); }
-        .overall-assessment p { margin: 0; }
         .resume-cta {
           display: flex;
           align-items: center;
@@ -310,7 +316,9 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
         .resume-workspace {
           display: grid;
           grid-template-columns: minmax(0, 1fr) 360px;
-          height: calc(100vh - 156px);
+          /* Fills the window below the title row with the page at the top:
+             60px app header + ~133px back link and title row + 32px bottom margin. */
+          height: calc(100vh - 225px);
           min-height: 560px;
           border: 1px solid var(--outline);
           border-radius: var(--radius-l);
@@ -319,6 +327,7 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
           box-shadow: var(--shadow);
         }
         .doc-canvas {
+          position: relative; /* the line popover is placed inside it */
           overflow: auto;
           padding: 32px;
           background: #e9edeb;
@@ -512,9 +521,28 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
           -webkit-box-orient: vertical;
           overflow: hidden;
         }
-        .feedback-card.active .card-quote { -webkit-line-clamp: unset; }
-        .card-feedback { margin: 0; font-size: 0.88rem; color: var(--on-surface); line-height: 1.5; }
-        .card-rewrite {
+        .card-feedback {
+          margin: 0;
+          font-size: 0.86rem;
+          color: var(--on-surface-variant);
+          line-height: 1.45;
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+        .card-tag {
+          padding: 0 6px;
+          border-radius: 4px;
+          background: #ecfdf5;
+          color: var(--primary-hover);
+          font-weight: 600;
+          text-transform: none;
+          letter-spacing: 0;
+        }
+        .panel-hint { margin: 0 4px 2px; font-size: 0.8rem; color: var(--on-surface-variant); }
+        .details-feedback { margin: 0; font-size: 0.9rem; color: var(--on-surface); line-height: 1.5; }
+        .details-rewrite {
           margin-top: 10px;
           padding: 8px 10px;
           border-radius: 8px;
@@ -530,7 +558,7 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
           text-transform: uppercase;
           color: var(--primary-hover);
         }
-        .card-rewrite p { margin: 4px 0 0; font-size: 0.86rem; line-height: 1.5; }
+        .details-rewrite p { margin: 4px 0 0; font-size: 0.86rem; line-height: 1.5; }
         .copy-button {
           border: none;
           background: none;
@@ -542,6 +570,100 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
           border-radius: 4px;
         }
         .copy-button:hover { background: #d1fae5; }
+        .copy-button:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+        /* Popover anchored to the selected line on the resume */
+        .line-popover {
+          position: absolute;
+          z-index: 5;
+          width: 340px;
+          max-width: calc(100% - 24px);
+          padding: 12px 14px 12px;
+          border: 1px solid var(--outline);
+          border-top: 3px solid var(--popover-accent);
+          border-radius: 12px;
+          background: var(--surface);
+          box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18), 0 2px 6px rgba(15, 23, 42, 0.08);
+          animation: popover-in 0.14s ease-out;
+        }
+        .line-popover:focus { outline: none; }
+        .line-popover:focus-visible { box-shadow: 0 0 0 2px var(--primary), 0 12px 32px rgba(15, 23, 42, 0.18); }
+        .line-popover.type-improvement { --popover-accent: #f59e0b; }
+        .line-popover.type-missing { --popover-accent: #ef4444; }
+        .line-popover.type-match { --popover-accent: #10b981; }
+        @keyframes popover-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+        .placement-above { animation-name: popover-in-above; }
+        @keyframes popover-in-above { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+        .popover-arrow {
+          position: absolute;
+          width: 12px;
+          height: 12px;
+          margin-left: -6px;
+          background: var(--surface);
+          transform: rotate(45deg);
+        }
+        .placement-below .popover-arrow {
+          top: -8px;
+          border-top: 3px solid var(--popover-accent);
+          border-left: 3px solid var(--popover-accent);
+        }
+        .placement-above .popover-arrow {
+          bottom: -7px;
+          border-right: 1px solid var(--outline);
+          border-bottom: 1px solid var(--outline);
+        }
+        .popover-header {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          margin-bottom: 6px;
+        }
+        .popover-type {
+          flex: 1;
+          font-size: 0.72rem;
+          font-weight: 600;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+          color: var(--on-surface-variant);
+        }
+        .popover-close {
+          width: 26px;
+          height: 26px;
+          margin: -4px -6px 0 0;
+          border: none;
+          border-radius: 6px;
+          background: none;
+          color: var(--on-surface-variant);
+          font-size: 1.25rem;
+          line-height: 1;
+          cursor: pointer;
+        }
+        .popover-close:hover { background: #eef2f0; color: var(--on-surface); }
+        .popover-close:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+        .line-popover .details-rewrite { margin-top: 10px; }
+        .popover-footer {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-top: 10px;
+          padding-top: 8px;
+          border-top: 1px solid var(--outline);
+          font-size: 0.8rem;
+          color: var(--on-surface-variant);
+        }
+        .popover-footer button {
+          padding: 4px 8px;
+          border: none;
+          border-radius: 6px;
+          background: none;
+          color: var(--primary-hover);
+          font-size: 0.82rem;
+          font-weight: 600;
+          cursor: pointer;
+        }
+        .popover-footer button:hover:not(:disabled) { background: #ecfdf5; }
+        .popover-footer button:disabled { color: var(--on-surface-variant); opacity: 0.45; cursor: default; }
+        .popover-footer button:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
 
         @media (max-width: 900px) {
           .overview-grid, .resume-workspace { grid-template-columns: 1fr; }
