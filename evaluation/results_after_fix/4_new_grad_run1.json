@@ -1,0 +1,195 @@
+{
+  "overall_assessment": "Priya has a strong educational background in Computer Science and relevant work experience as a Teaching Assistant, which aligns with the requirements of the internship. She also has a good understanding of Python and programming concepts, but her experience with React is limited to a personal project.",
+  "match_score": 70,
+  "matched_skills": [
+    "Python",
+    "Git",
+    "SQL",
+    "Teaching Assistant experience"
+  ],
+  "missing_skills": [
+    "React",
+    "Containerization (Docker)",
+    "Strong communication skills"
+  ],
+  "experience_feedback": "Priya's work experience as a Teaching Assistant is a great asset, but it may not be directly applicable to a software engineering internship. She should highlight her ability to work with large groups and communicate technical concepts to non-technical students.",
+  "recommendations": [
+    "Consider adding more detail to the Teaching Assistant experience, highlighting specific projects or skills gained. Also, mention any additional Python projects or personal projects that demonstrate her skills in React or frontend development."
+  ],
+  "keywords": [
+    "software development",
+    "frontend development",
+    "teamwork",
+    "problem-solving"
+  ],
+  "annotations": [
+    {
+      "line_id": 3,
+      "feedback": "Consider making this more specific, e.g., 'B.S. Computer Science, University at Buffalo, expected May 2027'",
+      "type": "improvement",
+      "improved_text": ""
+    },
+    {
+      "line_id": 4,
+      "feedback": "Quantify GPA to show impact, e.g., '3.7/4.0, Dean's List 2024 and 2025'",
+      "type": "improvement",
+      "improved_text": "3.7/4.0, Dean's List 2024 and 2025"
+    },
+    {
+      "line_id": 6,
+      "feedback": "Be more specific about the role, e.g., 'Campus Course Planner for student life organization'",
+      "type": "improvement",
+      "improved_text": "Campus Course Planner for student life organization"
+    },
+    {
+      "line_id": 7,
+      "feedback": "Consider adding a brief description of the project, e.g., 'A Python service for students to plan schedules with my React frontend'",
+      "type": "improvement",
+      "improved_text": "A Python service for students to plan schedules with my React frontend"
+    },
+    {
+      "line_id": 8,
+      "feedback": "Quantify the number of students to show impact, e.g., 'Lets 150 students build schedules that avoid time conflicts'",
+      "type": "improvement",
+      "improved_text": ""
+    },
+    {
+      "line_id": 9,
+      "feedback": "Consider adding a brief description of the project, e.g., 'A chess engine that uses minimax search with alpha-beta pruning'",
+      "type": "improvement",
+      "improved_text": "A chess engine that uses minimax search with alpha-beta pruning"
+    },
+    {
+      "line_id": 10,
+      "feedback": "Quantify Elo rating to show impact, e.g., 'Reached 1800 Elo against a public test suite'",
+      "type": "improvement",
+      "improved_text": ""
+    },
+    {
+      "line_id": 11,
+      "feedback": "Consider adding a brief description of the project or achievements, e.g., 'Reached 1800 Elo against a public test suite with my C++ implementation'",
+      "type": "missing",
+      "improved_text": ""
+    },
+    {
+      "line_id": 12,
+      "feedback": "Consider adding a brief description of the project or its purpose to help the reader understand the context of your work.",
+      "type": "missing",
+      "improved_text": ""
+    },
+    {
+      "line_id": 13,
+      "feedback": "This line already supports the job description by mentioning a Python script.",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 15,
+      "feedback": "Consider rephrasing 'Teaching Assistant, UB Computer Science Department' to something like 'Assisted with teaching and grading for a large introductory programming course'.",
+      "type": "improvement",
+      "improved_text": "Assisted with teaching and grading for a large introductory programming course."
+    },
+    {
+      "line_id": 16,
+      "feedback": "Consider adding more detail about the students you worked with or the specific programming concepts you covered.",
+      "type": "improvement",
+      "improved_text": "Assisted with teaching and grading for a large introductory programming course, working with 120 students to cover fundamental concepts in computer science."
+    },
+    {
+      "line_id": 17,
+      "feedback": "Consider rephrasing 'Grade weekly assignments and give written feedback' to something like 'Provided constructive feedback on students' assignments and graded their work on a regular basis'.",
+      "type": "improvement",
+      "improved_text": "Provided constructive feedback on students' assignments and graded their work on a regular basis."
+    },
+    {
+      "line_id": 19,
+      "feedback": "This line already supports the job description by listing relevant programming languages and tools.",
+      "type": "match",
+      "improved_text": ""
+    }
+  ],
+  "resume_lines": [
+    {
+      "id": 0,
+      "text": "Priya Raman"
+    },
+    {
+      "id": 1,
+      "text": "priya.raman@example.com | (716) 555-0121 | Buffalo, NY"
+    },
+    {
+      "id": 2,
+      "text": "EDUCATION"
+    },
+    {
+      "id": 3,
+      "text": "B.S. Computer Science, University at Buffalo, expected May 2026"
+    },
+    {
+      "id": 4,
+      "text": "GPA 3.7 / 4.0, Dean's List 2024 and 2025"
+    },
+    {
+      "id": 5,
+      "text": "PROJECTS"
+    },
+    {
+      "id": 6,
+      "text": "Campus Course Planner (2025)"
+    },
+    {
+      "id": 7,
+      "text": "React frontend with a Python Flask API and SQLite database"
+    },
+    {
+      "id": 8,
+      "text": "Lets 200 students build schedules that avoid time conflicts"
+    },
+    {
+      "id": 9,
+      "text": "Chess Engine (2024)"
+    },
+    {
+      "id": 10,
+      "text": "Wrote a minimax search with alpha-beta pruning in C++"
+    },
+    {
+      "id": 11,
+      "text": "Reached 1800 Elo against a public test suite"
+    },
+    {
+      "id": 12,
+      "text": "Weather Dashboard (2024)"
+    },
+    {
+      "id": 13,
+      "text": "Python script that emails a daily forecast summary"
+    },
+    {
+      "id": 14,
+      "text": "EXPERIENCE"
+    },
+    {
+      "id": 15,
+      "text": "Teaching Assistant, UB Computer Science Department (2025 - Present)"
+    },
+    {
+      "id": 16,
+      "text": "Hold office hours for an intro programming course of 120 students"
+    },
+    {
+      "id": 17,
+      "text": "Grade weekly assignments and give written feedback"
+    },
+    {
+      "id": 18,
+      "text": "SKILLS"
+    },
+    {
+      "id": 19,
+      "text": "Python, C++, JavaScript, React, SQL, Git, Linux"
+    }
+  ],
+  "extracted_resume_text": "Priya Raman\npriya.raman@example.com | (716) 555-0121 | Buffalo, NY\nEDUCATION\nB.S. Computer Science, University at Buffalo, expected May 2026\nGPA 3.7 / 4.0, Dean's List 2024 and 2025\nPROJECTS\nCampus Course Planner (2025)\n- React frontend with a Python Flask API and SQLite database\n- Lets 200 students build schedules that avoid time conflicts\nChess Engine (2024)\n- Wrote a minimax search with alpha-beta pruning in C++\n- Reached 1800 Elo against a public test suite\nWeather Dashboard (2024)\n- Python script that emails a daily forecast summary\nEXPERIENCE\nTeaching Assistant, UB Computer Science Department (2025 - Present)\n- Hold office hours for an intro programming course of 120 students\n- Grade weekly assignments and give written feedback\nSKILLS\nPython, C++, JavaScript, React, SQL, Git, Linux\n\n",
+  "focus_sections": ""
+}

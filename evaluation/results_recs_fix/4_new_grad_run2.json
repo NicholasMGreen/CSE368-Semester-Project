@@ -1,0 +1,196 @@
+{
+  "overall_assessment": "Priya has strong technical skills and experience as a Teaching Assistant, but the resume could benefit from more emphasis on software engineering and internship experience.",
+  "match_score": 60,
+  "matched_skills": [
+    "Python",
+    "SQL",
+    "Git",
+    "Linux"
+  ],
+  "missing_skills": [
+    "RESTful API experience",
+    "Containerization",
+    "Familiarity with a frontend framework like React"
+  ],
+  "experience_feedback": "Priya's experience as a Teaching Assistant is relevant, but it would be more impressive if she had more hands-on experience with software engineering projects or internship work.",
+  "recommendations": [
+    "In the PROJECTS, Priya could elaborate on her experience with the React frontend and Python Flask API, highlighting how it applies to software engineering.",
+    "In the SKILLS, Priya could consider adding a note about her experience with Python services, as it is a key requirement for the internship.",
+    "In the EXPERIENCE, Priya could focus more on her accomplishments as a Teaching Assistant, such as how she improved student outcomes or received positive feedback from students."
+  ],
+  "keywords": [
+    "Python services",
+    "software engineering",
+    "internship experience"
+  ],
+  "annotations": [
+    {
+      "line_id": 3,
+      "feedback": "Consider adding the internship program name or your expected graduation date for more context.",
+      "type": "missing",
+      "improved_text": ""
+    },
+    {
+      "line_id": 4,
+      "feedback": "Your GPA is relevant to the job.",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 6,
+      "feedback": "Consider rephrasing 'Campus Course Planner' to 'Campus Course Planner for University at Buffalo' for clarity.",
+      "type": "improvement",
+      "improved_text": "Campus Course Planner for University at Buffalo"
+    },
+    {
+      "line_id": 7,
+      "feedback": "Consider rephrasing 'React frontend with a Python Flask API and SQLite database' to be more specific about your experience with React.",
+      "type": "improvement",
+      "improved_text": "Frontend developer with React experience and Python Flask API skills"
+    },
+    {
+      "line_id": 8,
+      "feedback": "Your project to let 200 students build schedules is relevant to the job.",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 9,
+      "feedback": "Consider adding more context about your chess engine, such as its complexity or application.",
+      "type": "improvement",
+      "improved_text": "Chess engine with alpha-beta pruning in C++"
+    },
+    {
+      "line_id": 10,
+      "feedback": "Your minimax search with alpha-beta pruning is relevant to the job.",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 11,
+      "feedback": "Your Elo rating of 1800 is relevant to the job.",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 12,
+      "feedback": "Consider adding more detail about the project.",
+      "type": "improvement",
+      "improved_text": "Built a weather dashboard that displays current conditions and forecasts for multiple cities."
+    },
+    {
+      "line_id": 13,
+      "feedback": "",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 15,
+      "feedback": "What was your role as a Teaching Assistant?",
+      "type": "missing",
+      "improved_text": ""
+    },
+    {
+      "line_id": 16,
+      "feedback": "How many students did you teach?",
+      "type": "missing",
+      "improved_text": ""
+    },
+    {
+      "line_id": 17,
+      "feedback": "What did you grade?",
+      "type": "missing",
+      "improved_text": ""
+    },
+    {
+      "line_id": 19,
+      "feedback": "",
+      "type": "match",
+      "improved_text": ""
+    }
+  ],
+  "resume_lines": [
+    {
+      "id": 0,
+      "text": "Priya Raman"
+    },
+    {
+      "id": 1,
+      "text": "priya.raman@example.com | (716) 555-0121 | Buffalo, NY"
+    },
+    {
+      "id": 2,
+      "text": "EDUCATION"
+    },
+    {
+      "id": 3,
+      "text": "B.S. Computer Science, University at Buffalo, expected May 2026"
+    },
+    {
+      "id": 4,
+      "text": "GPA 3.7 / 4.0, Dean's List 2024 and 2025"
+    },
+    {
+      "id": 5,
+      "text": "PROJECTS"
+    },
+    {
+      "id": 6,
+      "text": "Campus Course Planner (2025)"
+    },
+    {
+      "id": 7,
+      "text": "React frontend with a Python Flask API and SQLite database"
+    },
+    {
+      "id": 8,
+      "text": "Lets 200 students build schedules that avoid time conflicts"
+    },
+    {
+      "id": 9,
+      "text": "Chess Engine (2024)"
+    },
+    {
+      "id": 10,
+      "text": "Wrote a minimax search with alpha-beta pruning in C++"
+    },
+    {
+      "id": 11,
+      "text": "Reached 1800 Elo against a public test suite"
+    },
+    {
+      "id": 12,
+      "text": "Weather Dashboard (2024)"
+    },
+    {
+      "id": 13,
+      "text": "Python script that emails a daily forecast summary"
+    },
+    {
+      "id": 14,
+      "text": "EXPERIENCE"
+    },
+    {
+      "id": 15,
+      "text": "Teaching Assistant, UB Computer Science Department (2025 - Present)"
+    },
+    {
+      "id": 16,
+      "text": "Hold office hours for an intro programming course of 120 students"
+    },
+    {
+      "id": 17,
+      "text": "Grade weekly assignments and give written feedback"
+    },
+    {
+      "id": 18,
+      "text": "SKILLS"
+    },
+    {
+      "id": 19,
+      "text": "Python, C++, JavaScript, React, SQL, Git, Linux"
+    }
+  ],
+  "extracted_resume_text": "Priya Raman\npriya.raman@example.com | (716) 555-0121 | Buffalo, NY\nEDUCATION\nB.S. Computer Science, University at Buffalo, expected May 2026\nGPA 3.7 / 4.0, Dean's List 2024 and 2025\nPROJECTS\nCampus Course Planner (2025)\n- React frontend with a Python Flask API and SQLite database\n- Lets 200 students build schedules that avoid time conflicts\nChess Engine (2024)\n- Wrote a minimax search with alpha-beta pruning in C++\n- Reached 1800 Elo against a public test suite\nWeather Dashboard (2024)\n- Python script that emails a daily forecast summary\nEXPERIENCE\nTeaching Assistant, UB Computer Science Department (2025 - Present)\n- Hold office hours for an intro programming course of 120 students\n- Grade weekly assignments and give written feedback\nSKILLS\nPython, C++, JavaScript, React, SQL, Git, Linux\n\n",
+  "focus_sections": ""
+}

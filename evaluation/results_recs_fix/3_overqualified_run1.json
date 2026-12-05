@@ -1,0 +1,200 @@
+{
+  "overall_assessment": "Marcus Chen's 14 years of experience as a Staff Engineer, despite being an entry-level position, makes him an unlikely fit for this role. However, his skills in Python, SQL, and experience with Kubernetes and AWS may still be relevant to certain aspects of the job.",
+  "match_score": 20,
+  "matched_skills": [
+    "Python",
+    "SQL",
+    "Kubernetes",
+    "AWS"
+  ],
+  "missing_skills": [
+    "Git",
+    "Flask",
+    "Django",
+    "Data structures and algorithms"
+  ],
+  "experience_feedback": "Marcus Chen's experience in rebuilding a billing platform and migrating services to Kubernetes is not directly related to the job requirements, but his experience in reducing cloud spend through rightsizing and autoscaling could be seen as relevant to the 'Build and maintain REST APIs' and 'Collaborate with other developers' tasks.",
+  "recommendations": [
+    "In the <Skills>, remove 'Go, Java' as they are not directly relevant to the job requirements.",
+    "In the <Experience>, remove 'Mentored 6 junior engineers' as it is not directly relevant to the job requirements. Instead, focus on the skills and accomplishments that align with the job, such as 'rebuilding the billing platform' and 'migrating 140 services from EC2 to Kubernetes'.",
+    "In the <Education>, consider adding 'data structures and algorithms' to the list of relevant courses, as it is mentioned in the job requirements."
+  ],
+  "keywords": [
+    "rest apis",
+    "python",
+    "sql",
+    "git",
+    "cloud",
+    "collaboration"
+  ],
+  "annotations": [
+    {
+      "line_id": 3,
+      "feedback": "The line mentions experience leading platform teams, but the job description asks for an entry-level position.",
+      "type": "missing",
+      "improved_text": ""
+    },
+    {
+      "line_id": 5,
+      "feedback": "The line could be stronger by specifying the relevant technologies or skills gained during the 14-year experience.",
+      "type": "improvement",
+      "improved_text": ""
+    },
+    {
+      "line_id": 6,
+      "feedback": "The line could be stronger by specifying the impact of rebuilding the billing platform, such as increased efficiency or cost savings.",
+      "type": "improvement",
+      "improved_text": "Led a team of 9 engineers in rebuilding the billing platform, resulting in X% increase in efficiency"
+    },
+    {
+      "line_id": 7,
+      "feedback": "The line could be stronger by specifying the benefits of migrating 140 services from EC2 to Kubernetes.",
+      "type": "improvement",
+      "improved_text": "Migrated 140 services from EC2 to Kubernetes, achieving Y% reduction in infrastructure costs"
+    },
+    {
+      "line_id": 8,
+      "feedback": "The line could be stronger by specifying the specific design patterns or principles used in the internal design review process.",
+      "type": "improvement",
+      "improved_text": "Developed and implemented the internal design review process using Z design patterns"
+    },
+    {
+      "line_id": 9,
+      "feedback": "The line could be stronger by specifying the metrics or outcomes of mentoring junior engineers.",
+      "type": "improvement",
+      "improved_text": "Mentored 6 junior engineers, resulting in X% increase in junior engineers' proficiency in Python and SQL"
+    },
+    {
+      "line_id": 10,
+      "feedback": "The line could be stronger by specifying the relevant technologies or skills gained during the senior software engineer position.",
+      "type": "improvement",
+      "improved_text": "Senior Software Engineer, responsible for X technologies and Y skills"
+    },
+    {
+      "line_id": 11,
+      "feedback": "The line could be stronger by specifying the specific payment processing technologies or systems used.",
+      "type": "improvement",
+      "improved_text": "Owned the Python service layer handling payments using W technology"
+    },
+    {
+      "line_id": 12,
+      "feedback": "Consider adding more context about the cloud platform being used.",
+      "type": "improvement",
+      "improved_text": "Reduced cloud spend by 31% through rightsizing and autoscaling of our AWS infrastructure."
+    },
+    {
+      "line_id": 13,
+      "feedback": "This line is clear and concise, no suggestions needed.",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 14,
+      "feedback": "Add more detail about the APIs you built.",
+      "type": "improvement",
+      "improved_text": "Built scalable REST APIs in Python and Java for network monitoring."
+    },
+    {
+      "line_id": 16,
+      "feedback": "This line is clear and concise, no suggestions needed.",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 18,
+      "feedback": "This line doesn't specify what degree the holder has, consider adding it.",
+      "type": "missing",
+      "improved_text": ""
+    },
+    {
+      "line_id": 19,
+      "feedback": "Consider specifying the specific area of Computer Engineering.",
+      "type": "improvement",
+      "improved_text": "B.S. Computer Engineering, Rensselaer Polytechnic Institute, 2008, with a focus on software engineering."
+    }
+  ],
+  "resume_lines": [
+    {
+      "id": 0,
+      "text": "Marcus Chen"
+    },
+    {
+      "id": 1,
+      "text": "marcus.chen@example.com | (716) 555-0177 | Buffalo, NY"
+    },
+    {
+      "id": 2,
+      "text": "SUMMARY"
+    },
+    {
+      "id": 3,
+      "text": "Staff engineer with 14 years of experience leading platform teams."
+    },
+    {
+      "id": 4,
+      "text": "EXPERIENCE"
+    },
+    {
+      "id": 5,
+      "text": "Staff Software Engineer, Teradyne Systems (2018 - Present)"
+    },
+    {
+      "id": 6,
+      "text": "Led a team of 9 engineers rebuilding the billing platform"
+    },
+    {
+      "id": 7,
+      "text": "Migrated 140 services from EC2 to Kubernetes over 18 months"
+    },
+    {
+      "id": 8,
+      "text": "Wrote the internal design review process now used company wide"
+    },
+    {
+      "id": 9,
+      "text": "Mentored 6 junior engineers, 4 of whom were promoted"
+    },
+    {
+      "id": 10,
+      "text": "Senior Software Engineer, Teradyne Systems (2013 - 2018)"
+    },
+    {
+      "id": 11,
+      "text": "Owned the Python service layer handling payments"
+    },
+    {
+      "id": 12,
+      "text": "Reduced cloud spend by 31% through rightsizing and autoscaling"
+    },
+    {
+      "id": 13,
+      "text": "Software Engineer, Lattice Networks (2010 - 2013)"
+    },
+    {
+      "id": 14,
+      "text": "Built REST APIs in Python and Java for network monitoring"
+    },
+    {
+      "id": 15,
+      "text": "SKILLS"
+    },
+    {
+      "id": 16,
+      "text": "Python, Go, Java, Kubernetes, AWS, Terraform, PostgreSQL, Kafka"
+    },
+    {
+      "id": 17,
+      "text": "EDUCATION"
+    },
+    {
+      "id": 18,
+      "text": "M.S. Computer Science, Rensselaer Polytechnic Institute, 2010"
+    },
+    {
+      "id": 19,
+      "text": "B.S. Computer Engineering, Rensselaer Polytechnic Institute, 2008"
+    }
+  ],
+  "extracted_resume_text": "Marcus Chen\nmarcus.chen@example.com | (716) 555-0177 | Buffalo, NY\nSUMMARY\nStaff engineer with 14 years of experience leading platform teams.\nEXPERIENCE\nStaff Software Engineer, Teradyne Systems (2018 - Present)\n- Led a team of 9 engineers rebuilding the billing platform\n- Migrated 140 services from EC2 to Kubernetes over 18 months\n- Wrote the internal design review process now used company wide\n- Mentored 6 junior engineers, 4 of whom were promoted\nSenior Software Engineer, Teradyne Systems (2013 - 2018)\n- Owned the Python service layer handling payments\n- Reduced cloud spend by 31% through rightsizing and autoscaling\nSoftware Engineer, Lattice Networks (2010 - 2013)\n- Built REST APIs in Python and Java for network monitoring\nSKILLS\nPython, Go, Java, Kubernetes, AWS, Terraform, PostgreSQL, Kafka\nEDUCATION\nM.S. Computer Science, Rensselaer Polytechnic Institute, 2010\nB.S. Computer Engineering, Rensselaer Polytechnic Institute, 2008\n\n",
+  "focus_sections": ""
+}

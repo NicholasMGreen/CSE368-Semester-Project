@@ -1,0 +1,191 @@
+{
+  "overall_assessment": "Sofia's experience in data analysis and reporting does not directly align with the requirements of a Machine Learning Engineer. However, her strong Python programming skills and experience with SQL and data analysis tools could be valuable assets in a related role. Further education or training in machine learning and data science could help her transition into this field.",
+  "match_score": 20,
+  "matched_skills": [
+    "SQL",
+    "Python",
+    "data analysis tools"
+  ],
+  "missing_skills": [
+    "Machine Learning",
+    "PyTorch",
+    "TensorFlow",
+    "MLflow",
+    "Spark",
+    "Docker",
+    "Kubernetes"
+  ],
+  "experience_feedback": "Sofia's experience as a Data Analyst could be more relevant to this role if she highlighted her ability to work with large datasets and train models.",
+  "recommendations": [
+    "Consider adding education or training in machine learning and data science to the resume, or highlighting relevant projects that demonstrate machine learning skills."
+  ],
+  "keywords": [
+    "Python programming",
+    "data analysis",
+    "large datasets"
+  ],
+  "annotations": [
+    {
+      "line_id": 3,
+      "feedback": "The line mentions 'data analyst' which is not directly related to the Machine Learning Engineer job description. It would be better to focus on analytical skills.",
+      "type": "missing",
+      "improved_text": ""
+    },
+    {
+      "line_id": 5,
+      "feedback": "The line mentions experience with data analysis and reporting, which is relevant to the job description.",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 6,
+      "feedback": "The line mentions '30 Tableau dashboards' which is impressive, but it would be stronger to quantify the impact of these dashboards (e.g. 'increased dashboard adoption by 25%').",
+      "type": "improvement",
+      "improved_text": ""
+    },
+    {
+      "line_id": 7,
+      "feedback": "The line mentions 'SQL pipelines' which is relevant, but it would be stronger to specify the type of pipelines (e.g. 'developed and maintained SQL pipelines for patient volume reports').",
+      "type": "improvement",
+      "improved_text": "Developed and maintained SQL pipelines for patient volume reports."
+    },
+    {
+      "line_id": 8,
+      "feedback": "The line mentions '20 hours per month' which is a specific metric, but it would be stronger to explain how this automation impacted the organization (e.g. 'saved 20 hours per month in manual reporting time').",
+      "type": "improvement",
+      "improved_text": "Saved 20 hours per month in manual reporting time."
+    },
+    {
+      "line_id": 9,
+      "feedback": "The line mentions 'department heads each quarter' which is impressive, but it would be stronger to specify the metrics or outcomes of these presentations (e.g. 'improved team collaboration and data-driven decision-making').",
+      "type": "improvement",
+      "improved_text": "Improved team collaboration and data-driven decision-making through regular presentations."
+    },
+    {
+      "line_id": 10,
+      "feedback": "The line mentions 'loan application data' which is relevant, but it would be stronger to specify the type of analysis performed (e.g. 'analyzed loan application data to identify trends in risk and creditworthiness').",
+      "type": "improvement",
+      "improved_text": "Analyzed loan application data to identify trends in risk and creditworthiness."
+    },
+    {
+      "line_id": 11,
+      "feedback": "The line mentions experience with SQL and Excel, which is relevant to the job description.",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 12,
+      "feedback": "More details on the project and its relevance to machine learning would strengthen the statement.",
+      "type": "improvement",
+      "improved_text": "Built a Python script to identify duplicate customer records in a retail dataset, improving data quality and reducing errors."
+    },
+    {
+      "line_id": 14,
+      "feedback": "The project name 'Housing Price Explorer' is vague and doesn't provide context about the specific application or problem being solved.",
+      "type": "missing",
+      "improved_text": ""
+    },
+    {
+      "line_id": 15,
+      "feedback": "More context about the data analysis and insights gained from the public housing data would make this line more compelling.",
+      "type": "improvement",
+      "improved_text": "Explored public housing data using pandas, uncovering trends and patterns that informed data-driven decisions."
+    },
+    {
+      "line_id": 17,
+      "feedback": "This line covers the required skills and tools, providing a clear indication of the candidate's technical abilities.",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 19,
+      "feedback": "A clearer statement of the candidate's educational background and its relevance to the field of machine learning would strengthen this line.",
+      "type": "improvement",
+      "improved_text": "Earned a B.S. in Statistics from the University at Buffalo, equipping me with a solid foundation in data analysis and machine learning principles."
+    }
+  ],
+  "resume_lines": [
+    {
+      "id": 0,
+      "text": "Sofia Okonkwo"
+    },
+    {
+      "id": 1,
+      "text": "sofia.okonkwo@example.com | (716) 555-0163 | Buffalo, NY"
+    },
+    {
+      "id": 2,
+      "text": "SUMMARY"
+    },
+    {
+      "id": 3,
+      "text": "Data analyst with 5 years of experience in reporting and dashboards."
+    },
+    {
+      "id": 4,
+      "text": "EXPERIENCE"
+    },
+    {
+      "id": 5,
+      "text": "Senior Data Analyst, Kaleida Health (2021 - Present)"
+    },
+    {
+      "id": 6,
+      "text": "Built 30 Tableau dashboards used by hospital operations teams"
+    },
+    {
+      "id": 7,
+      "text": "Wrote SQL pipelines that refresh patient volume reports nightly"
+    },
+    {
+      "id": 8,
+      "text": "Automated a manual reporting process, saving 20 hours per month"
+    },
+    {
+      "id": 9,
+      "text": "Presented findings to department heads each quarter"
+    },
+    {
+      "id": 10,
+      "text": "Data Analyst, M&T Bank (2019 - 2021)"
+    },
+    {
+      "id": 11,
+      "text": "Analyzed loan application data in SQL and Excel"
+    },
+    {
+      "id": 12,
+      "text": "Built a Python script that flags duplicate customer records"
+    },
+    {
+      "id": 13,
+      "text": "PROJECTS"
+    },
+    {
+      "id": 14,
+      "text": "Housing Price Explorer"
+    },
+    {
+      "id": 15,
+      "text": "Python notebook exploring public housing data with pandas"
+    },
+    {
+      "id": 16,
+      "text": "SKILLS"
+    },
+    {
+      "id": 17,
+      "text": "SQL, Python, pandas, Tableau, Excel, Git"
+    },
+    {
+      "id": 18,
+      "text": "EDUCATION"
+    },
+    {
+      "id": 19,
+      "text": "B.S. Statistics, University at Buffalo, 2019"
+    }
+  ],
+  "extracted_resume_text": "Sofia Okonkwo\nsofia.okonkwo@example.com | (716) 555-0163 | Buffalo, NY\nSUMMARY\nData analyst with 5 years of experience in reporting and dashboards.\nEXPERIENCE\nSenior Data Analyst, Kaleida Health (2021 - Present)\n- Built 30 Tableau dashboards used by hospital operations teams\n- Wrote SQL pipelines that refresh patient volume reports nightly\n- Automated a manual reporting process, saving 20 hours per month\n- Presented findings to department heads each quarter\nData Analyst, M&T Bank (2019 - 2021)\n- Analyzed loan application data in SQL and Excel\n- Built a Python script that flags duplicate customer records\nPROJECTS\nHousing Price Explorer\n- Python notebook exploring public housing data with pandas\nSKILLS\nSQL, Python, pandas, Tableau, Excel, Git\nEDUCATION\nB.S. Statistics, University at Buffalo, 2019\n\n",
+  "focus_sections": ""
+}

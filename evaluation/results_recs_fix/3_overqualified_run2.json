@@ -1,0 +1,201 @@
+{
+  "overall_assessment": "Although Marcus Chen's experience in rebuilding a billing platform and mentoring junior engineers aligns with some requirements, his 14 years of experience and the job description indicate a significant gap in age and experience level for an entry-level position.",
+  "match_score": 20,
+  "matched_skills": [
+    "Python",
+    "SQL",
+    "Git"
+  ],
+  "missing_skills": [
+    "Flask/Django",
+    "Docker",
+    "AWS",
+    "REST APIs",
+    "Data structures and algorithms"
+  ],
+  "experience_feedback": "Marcus' extensive experience and achievements in rebuilding a billing platform and mentoring junior engineers do not align with the job description's focus on entry-level work.",
+  "recommendations": [
+    "In the Skills section, remove the 'Go', 'Java', 'Kubernetes', 'AWS', 'Terraform', 'PostgreSQL', and 'Kafka' as they are not relevant to an entry-level position. This will ensure the focus is on the required skills and reduce the risk of overqualifying for the role.",
+    "In the Experience section, downplay the achievements related to the billing platform and cloud spend reduction, as they are not relevant to an entry-level position. Focus on the junior engineers' promotions and the collaboration with other developers.",
+    "In the Education section, remove the M.S. Computer Science degree as it may indicate advanced experience. The B.S. Computer Engineering degree is suitable for an entry-level position."
+  ],
+  "keywords": [
+    "Python",
+    "SQL",
+    "Git",
+    "REST APIs",
+    "Flask/Django",
+    "Docker",
+    "AWS"
+  ],
+  "annotations": [
+    {
+      "line_id": 3,
+      "feedback": "The line is unclear because it doesn't match the job description. A stronger version could be 'With 14 years of experience leading platform teams, I have developed a strong background in software engineering.'",
+      "type": "missing",
+      "improved_text": ""
+    },
+    {
+      "line_id": 5,
+      "feedback": "The line already supports the job description. No improvement needed.",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 6,
+      "feedback": "The line could be rewritten to focus more on the technical skills and less on leadership. A stronger version could be 'Led a team of 9 engineers in rebuilding the billing platform using Python and SQL.'",
+      "type": "improvement",
+      "improved_text": "Led a team of 9 engineers in rebuilding the billing platform using Python and SQL."
+    },
+    {
+      "line_id": 7,
+      "feedback": "The line could be rewritten to provide more details about the migration process. A stronger version could be 'Migrated 140 services from EC2 to Kubernetes over 18 months, resulting in significant performance improvements.'",
+      "type": "improvement",
+      "improved_text": "Migrated 140 services from EC2 to Kubernetes over 18 months, resulting in significant performance improvements."
+    },
+    {
+      "line_id": 8,
+      "feedback": "The line could be rewritten to provide more context about the design review process. A stronger version could be 'Developed and implemented the internal design review process for Python services, which is now used company-wide and has improved code quality.'",
+      "type": "improvement",
+      "improved_text": "Developed and implemented the internal design review process for Python services, which is now used company-wide and has improved code quality."
+    },
+    {
+      "line_id": 9,
+      "feedback": "The line could be rewritten to focus more on technical skills and less on mentoring. A stronger version could be 'Mentored 6 junior engineers, resulting in 4 promotions and improved team efficiency.'",
+      "type": "improvement",
+      "improved_text": "Mentored 6 junior engineers, resulting in 4 promotions and improved team efficiency."
+    },
+    {
+      "line_id": 10,
+      "feedback": "The line already supports the job description. No improvement needed.",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 11,
+      "feedback": "The line could be rewritten to focus more on technical skills and less on payments. A stronger version could be 'Owned the Python service layer handling payment processing, ensuring secure and efficient transactions.'",
+      "type": "improvement",
+      "improved_text": "Owned the Python service layer handling payment processing, ensuring secure and efficient transactions."
+    },
+    {
+      "line_id": 12,
+      "feedback": "Consider quantifying the 31% reduction in cloud spend to provide more context.",
+      "type": "improvement",
+      "improved_text": ""
+    },
+    {
+      "line_id": 13,
+      "feedback": "",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 14,
+      "feedback": "While the line mentions Python and Java, it's unclear how these skills relate to network monitoring.",
+      "type": "improvement",
+      "improved_text": "Built REST APIs using Python and Java for network monitoring"
+    },
+    {
+      "line_id": 16,
+      "feedback": "",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 18,
+      "feedback": "",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 19,
+      "feedback": "",
+      "type": "match",
+      "improved_text": ""
+    }
+  ],
+  "resume_lines": [
+    {
+      "id": 0,
+      "text": "Marcus Chen"
+    },
+    {
+      "id": 1,
+      "text": "marcus.chen@example.com | (716) 555-0177 | Buffalo, NY"
+    },
+    {
+      "id": 2,
+      "text": "SUMMARY"
+    },
+    {
+      "id": 3,
+      "text": "Staff engineer with 14 years of experience leading platform teams."
+    },
+    {
+      "id": 4,
+      "text": "EXPERIENCE"
+    },
+    {
+      "id": 5,
+      "text": "Staff Software Engineer, Teradyne Systems (2018 - Present)"
+    },
+    {
+      "id": 6,
+      "text": "Led a team of 9 engineers rebuilding the billing platform"
+    },
+    {
+      "id": 7,
+      "text": "Migrated 140 services from EC2 to Kubernetes over 18 months"
+    },
+    {
+      "id": 8,
+      "text": "Wrote the internal design review process now used company wide"
+    },
+    {
+      "id": 9,
+      "text": "Mentored 6 junior engineers, 4 of whom were promoted"
+    },
+    {
+      "id": 10,
+      "text": "Senior Software Engineer, Teradyne Systems (2013 - 2018)"
+    },
+    {
+      "id": 11,
+      "text": "Owned the Python service layer handling payments"
+    },
+    {
+      "id": 12,
+      "text": "Reduced cloud spend by 31% through rightsizing and autoscaling"
+    },
+    {
+      "id": 13,
+      "text": "Software Engineer, Lattice Networks (2010 - 2013)"
+    },
+    {
+      "id": 14,
+      "text": "Built REST APIs in Python and Java for network monitoring"
+    },
+    {
+      "id": 15,
+      "text": "SKILLS"
+    },
+    {
+      "id": 16,
+      "text": "Python, Go, Java, Kubernetes, AWS, Terraform, PostgreSQL, Kafka"
+    },
+    {
+      "id": 17,
+      "text": "EDUCATION"
+    },
+    {
+      "id": 18,
+      "text": "M.S. Computer Science, Rensselaer Polytechnic Institute, 2010"
+    },
+    {
+      "id": 19,
+      "text": "B.S. Computer Engineering, Rensselaer Polytechnic Institute, 2008"
+    }
+  ],
+  "extracted_resume_text": "Marcus Chen\nmarcus.chen@example.com | (716) 555-0177 | Buffalo, NY\nSUMMARY\nStaff engineer with 14 years of experience leading platform teams.\nEXPERIENCE\nStaff Software Engineer, Teradyne Systems (2018 - Present)\n- Led a team of 9 engineers rebuilding the billing platform\n- Migrated 140 services from EC2 to Kubernetes over 18 months\n- Wrote the internal design review process now used company wide\n- Mentored 6 junior engineers, 4 of whom were promoted\nSenior Software Engineer, Teradyne Systems (2013 - 2018)\n- Owned the Python service layer handling payments\n- Reduced cloud spend by 31% through rightsizing and autoscaling\nSoftware Engineer, Lattice Networks (2010 - 2013)\n- Built REST APIs in Python and Java for network monitoring\nSKILLS\nPython, Go, Java, Kubernetes, AWS, Terraform, PostgreSQL, Kafka\nEDUCATION\nM.S. Computer Science, Rensselaer Polytechnic Institute, 2010\nB.S. Computer Engineering, Rensselaer Polytechnic Institute, 2008\n\n",
+  "focus_sections": ""
+}

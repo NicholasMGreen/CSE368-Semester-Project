@@ -1,0 +1,204 @@
+{
+  "overall_assessment": "Sofia Okonkwo's data analysis experience is not directly applicable to the role of a Machine Learning Engineer, but her programming skills in Python and SQL could be an asset. She lacks experience with machine learning frameworks like PyTorch or TensorFlow and does not have experience with large datasets and SQL as required by the job.",
+  "match_score": 30,
+  "matched_skills": [],
+  "missing_skills": [
+    "PyTorch or TensorFlow",
+    "large datasets",
+    "Spark"
+  ],
+  "experience_feedback": "Sofia's experience in data analysis is mostly in reporting and dashboards, which is not directly relevant to the job of a Machine Learning Engineer. She would need to highlight transferable skills and demonstrate how her experience can be adapted to this role.",
+  "recommendations": [
+    "Quantify experience with SQL: Sofia should be more specific about her experience with SQL, such as the size of the datasets she has worked with and the frequency of updates she has made. This will help demonstrate her ability to work with large datasets.",
+    "The job asks for PyTorch or TensorFlow. If you have used it, add a bullet showing where; if not, treat it as a gap and highlight the closest related experience you do have.",
+    "The job asks for Spark. If you have used it, add a bullet showing where; if not, treat it as a gap and highlight the closest related experience you do have."
+  ],
+  "keywords": [
+    "data analysis",
+    "problem-solving",
+    "SQL",
+    "Python",
+    "large datasets",
+    "machine learning",
+    "data visualization"
+  ],
+  "guardrail_dropped_recommendations": [
+    {
+      "recommendation": "Emphasize transferable skills: Sofia should focus on highlighting the skills she has that can be applied to machine learning, such as data analysis and problem-solving. She could explain how her experience with SQL and Python can be used to work with large datasets.",
+      "unsupported_terms": [
+        "Machine Learning",
+        "large datasets"
+      ]
+    },
+    {
+      "recommendation": "Highlight relevant projects: Sofia should highlight her projects, such as the Housing Price Explorer, and explain how they demonstrate her ability to work with data and apply machine learning concepts.",
+      "unsupported_terms": [
+        "Machine Learning"
+      ]
+    }
+  ],
+  "annotations": [
+    {
+      "line_id": 3,
+      "feedback": "The line is unclear and lacks a direct connection to the job description. It should describe skills or experience relevant to the Machine Learning Engineer role.",
+      "type": "missing",
+      "improved_text": ""
+    },
+    {
+      "line_id": 5,
+      "feedback": "The line is a good start, but could be more descriptive of the candidate's experience. It should quantify the impact of their work.",
+      "type": "improvement",
+      "improved_text": ""
+    },
+    {
+      "line_id": 6,
+      "feedback": "The line is good, but could be more specific about the tools and techniques used. It should describe the candidate's experience with Machine Learning.",
+      "type": "improvement",
+      "improved_text": "Built 30 Tableau dashboards with ML modeling capabilities"
+    },
+    {
+      "line_id": 7,
+      "feedback": "The line is good, but could be more descriptive of the impact of the SQL pipelines on the organization. It should quantify the benefits.",
+      "type": "improvement",
+      "improved_text": ""
+    },
+    {
+      "line_id": 8,
+      "feedback": "The line is good, but could be more specific about the candidate's experience with automation tools. It should describe the impact on the organization.",
+      "type": "improvement",
+      "improved_text": "Automated a manual reporting process, saving 20 hours per month and improving team productivity"
+    },
+    {
+      "line_id": 9,
+      "feedback": "The line is good, but could be more specific about the candidate's experience with presenting findings to stakeholders. It should describe the impact of their presentations.",
+      "type": "improvement",
+      "improved_text": ""
+    },
+    {
+      "line_id": 10,
+      "feedback": "The line is good, but could be more specific about the candidate's experience with Machine Learning. It should describe the tools and techniques used.",
+      "type": "improvement",
+      "improved_text": "Analyzed loan application data in Python and TensorFlow"
+    },
+    {
+      "line_id": 11,
+      "feedback": "The line is good, but could be more specific about the candidate's experience with SQL. It should describe the impact of their analysis.",
+      "type": "improvement",
+      "improved_text": ""
+    },
+    {
+      "line_id": 12,
+      "feedback": "The line mentions a Python script, but does not specify the context or purpose of the script.",
+      "type": "missing",
+      "improved_text": ""
+    },
+    {
+      "line_id": 14,
+      "feedback": "The line mentions a specific project, which is a good detail.",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 15,
+      "feedback": "The line could be stronger if it mentioned the specific library or tool used (e.g., 'Python notebook exploring public housing data with pandas').",
+      "type": "improvement",
+      "improved_text": ""
+    },
+    {
+      "line_id": 17,
+      "feedback": "The line lists multiple technologies and tools, which is good. However, it's unclear how relevant they are to the job.",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 19,
+      "feedback": "The line does not mention any relevant experience or skills for the job.",
+      "type": "missing",
+      "improved_text": ""
+    }
+  ],
+  "resume_lines": [
+    {
+      "id": 0,
+      "text": "Sofia Okonkwo"
+    },
+    {
+      "id": 1,
+      "text": "sofia.okonkwo@example.com | (716) 555-0163 | Buffalo, NY"
+    },
+    {
+      "id": 2,
+      "text": "SUMMARY"
+    },
+    {
+      "id": 3,
+      "text": "Data analyst with 5 years of experience in reporting and dashboards."
+    },
+    {
+      "id": 4,
+      "text": "EXPERIENCE"
+    },
+    {
+      "id": 5,
+      "text": "Senior Data Analyst, Kaleida Health (2021 - Present)"
+    },
+    {
+      "id": 6,
+      "text": "Built 30 Tableau dashboards used by hospital operations teams"
+    },
+    {
+      "id": 7,
+      "text": "Wrote SQL pipelines that refresh patient volume reports nightly"
+    },
+    {
+      "id": 8,
+      "text": "Automated a manual reporting process, saving 20 hours per month"
+    },
+    {
+      "id": 9,
+      "text": "Presented findings to department heads each quarter"
+    },
+    {
+      "id": 10,
+      "text": "Data Analyst, M&T Bank (2019 - 2021)"
+    },
+    {
+      "id": 11,
+      "text": "Analyzed loan application data in SQL and Excel"
+    },
+    {
+      "id": 12,
+      "text": "Built a Python script that flags duplicate customer records"
+    },
+    {
+      "id": 13,
+      "text": "PROJECTS"
+    },
+    {
+      "id": 14,
+      "text": "Housing Price Explorer"
+    },
+    {
+      "id": 15,
+      "text": "Python notebook exploring public housing data with pandas"
+    },
+    {
+      "id": 16,
+      "text": "SKILLS"
+    },
+    {
+      "id": 17,
+      "text": "SQL, Python, pandas, Tableau, Excel, Git"
+    },
+    {
+      "id": 18,
+      "text": "EDUCATION"
+    },
+    {
+      "id": 19,
+      "text": "B.S. Statistics, University at Buffalo, 2019"
+    }
+  ],
+  "extracted_resume_text": "Sofia Okonkwo\nsofia.okonkwo@example.com | (716) 555-0163 | Buffalo, NY\nSUMMARY\nData analyst with 5 years of experience in reporting and dashboards.\nEXPERIENCE\nSenior Data Analyst, Kaleida Health (2021 - Present)\n- Built 30 Tableau dashboards used by hospital operations teams\n- Wrote SQL pipelines that refresh patient volume reports nightly\n- Automated a manual reporting process, saving 20 hours per month\n- Presented findings to department heads each quarter\nData Analyst, M&T Bank (2019 - 2021)\n- Analyzed loan application data in SQL and Excel\n- Built a Python script that flags duplicate customer records\nPROJECTS\nHousing Price Explorer\n- Python notebook exploring public housing data with pandas\nSKILLS\nSQL, Python, pandas, Tableau, Excel, Git\nEDUCATION\nB.S. Statistics, University at Buffalo, 2019\n\n",
+  "focus_sections": ""
+}

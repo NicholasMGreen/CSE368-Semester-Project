@@ -1,0 +1,197 @@
+{
+  "overall_assessment": "Sofia's experience in data analysis and SQL pipelines is valuable, but her background lacks direct experience with machine learning and large datasets, which are crucial for the Machine Learning Engineer role.",
+  "match_score": 30,
+  "matched_skills": [
+    "SQL",
+    "Python",
+    "Git"
+  ],
+  "missing_skills": [
+    "PyTorch",
+    "TensorFlow",
+    "Machine Learning",
+    "Large datasets",
+    "MLflow",
+    "Spark",
+    "Docker",
+    "Kubernetes"
+  ],
+  "experience_feedback": "Sofia's experience in data analysis and automation could be more relevant to the Machine Learning Engineer role, but her project, Housing Price Explorer, shows potential in data analysis and Python.",
+  "recommendations": [
+    "Consider adding experience with machine learning frameworks like PyTorch or TensorFlow to the resume, and highlight projects that involve large datasets and data analysis.",
+    "Sofia could also emphasize her understanding of model evaluation and cross-validation, as these are essential skills for the Machine Learning Engineer role."
+  ],
+  "keywords": [
+    "Machine Learning",
+    "PyTorch",
+    "TensorFlow",
+    "Large datasets",
+    "Data analysis",
+    "Model evaluation",
+    "Cross-validation"
+  ],
+  "annotations": [
+    {
+      "line_id": 3,
+      "feedback": "This line is too vague. It would be helpful to specify the type of data analysis.",
+      "type": "missing",
+      "improved_text": ""
+    },
+    {
+      "line_id": 5,
+      "feedback": "",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 6,
+      "feedback": "Consider adding more detail about the dashboards you built, such as the data sources or the insights you gained from them.",
+      "type": "improvement",
+      "improved_text": "Built 30 Tableau dashboards used by hospital operations teams to gain insights into patient volume and other key metrics"
+    },
+    {
+      "line_id": 7,
+      "feedback": "Consider adding more detail about the SQL pipelines you built, such as the frequency of refreshes or the data sources used.",
+      "type": "improvement",
+      "improved_text": "Wrote SQL pipelines that refreshed patient volume reports nightly, using a combination of data from multiple sources"
+    },
+    {
+      "line_id": 8,
+      "feedback": "Consider adding more detail about the time saved, such as the number of hours or the impact on productivity.",
+      "type": "improvement",
+      "improved_text": "Automated a manual reporting process, saving 20 hours per month and improving team efficiency"
+    },
+    {
+      "line_id": 9,
+      "feedback": "Consider adding more detail about the findings you presented, such as the key insights or recommendations.",
+      "type": "improvement",
+      "improved_text": "Presented findings to department heads each quarter, highlighting key insights and recommendations for improvement"
+    },
+    {
+      "line_id": 10,
+      "feedback": "Consider adding more detail about the data analysis you performed, such as the tools used or the techniques employed.",
+      "type": "improvement",
+      "improved_text": "Analyzed loan application data in SQL and Excel, using a combination of data visualization and statistical modeling techniques"
+    },
+    {
+      "line_id": 11,
+      "feedback": "Consider adding more detail about the data analysis you performed, such as the tools used or the techniques employed.",
+      "type": "improvement",
+      "improved_text": "Analyzed loan application data in SQL and Excel, using a combination of data visualization and statistical modeling techniques"
+    },
+    {
+      "line_id": 12,
+      "feedback": "While it's good that you built a Python script to flag duplicate customer records, consider adding more context about the problem you're trying to solve and how this script contributes to it.",
+      "type": "improvement",
+      "improved_text": "Built a Python script to identify and remove duplicate customer records, reducing errors in our customer database."
+    },
+    {
+      "line_id": 14,
+      "feedback": "The line is unclear because it doesn't specify what 'Housing Price Explorer' is or what this project entails. Consider adding more context to help the reader understand its relevance to the job description.",
+      "type": "missing",
+      "improved_text": ""
+    },
+    {
+      "line_id": 15,
+      "feedback": "While exploring public housing data with pandas is a good start, consider highlighting the specific skills or insights you gained from this project. This will help demonstrate your ability to work with data and make informed decisions.",
+      "type": "improvement",
+      "improved_text": "Built a Python notebook using pandas to analyze public housing data, uncovering trends and correlations that informed our urban planning strategies."
+    },
+    {
+      "line_id": 17,
+      "feedback": "This line is good because it lists a range of skills that are relevant to the job description, including SQL, Python, pandas, Tableau, and Excel. No improvements are needed.",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 19,
+      "feedback": "The line is unclear because it doesn't specify the degree earned or any relevant coursework. Consider adding more context to help the reader understand your educational background and its relevance to the job description.",
+      "type": "missing",
+      "improved_text": ""
+    }
+  ],
+  "resume_lines": [
+    {
+      "id": 0,
+      "text": "Sofia Okonkwo"
+    },
+    {
+      "id": 1,
+      "text": "sofia.okonkwo@example.com | (716) 555-0163 | Buffalo, NY"
+    },
+    {
+      "id": 2,
+      "text": "SUMMARY"
+    },
+    {
+      "id": 3,
+      "text": "Data analyst with 5 years of experience in reporting and dashboards."
+    },
+    {
+      "id": 4,
+      "text": "EXPERIENCE"
+    },
+    {
+      "id": 5,
+      "text": "Senior Data Analyst, Kaleida Health (2021 - Present)"
+    },
+    {
+      "id": 6,
+      "text": "Built 30 Tableau dashboards used by hospital operations teams"
+    },
+    {
+      "id": 7,
+      "text": "Wrote SQL pipelines that refresh patient volume reports nightly"
+    },
+    {
+      "id": 8,
+      "text": "Automated a manual reporting process, saving 20 hours per month"
+    },
+    {
+      "id": 9,
+      "text": "Presented findings to department heads each quarter"
+    },
+    {
+      "id": 10,
+      "text": "Data Analyst, M&T Bank (2019 - 2021)"
+    },
+    {
+      "id": 11,
+      "text": "Analyzed loan application data in SQL and Excel"
+    },
+    {
+      "id": 12,
+      "text": "Built a Python script that flags duplicate customer records"
+    },
+    {
+      "id": 13,
+      "text": "PROJECTS"
+    },
+    {
+      "id": 14,
+      "text": "Housing Price Explorer"
+    },
+    {
+      "id": 15,
+      "text": "Python notebook exploring public housing data with pandas"
+    },
+    {
+      "id": 16,
+      "text": "SKILLS"
+    },
+    {
+      "id": 17,
+      "text": "SQL, Python, pandas, Tableau, Excel, Git"
+    },
+    {
+      "id": 18,
+      "text": "EDUCATION"
+    },
+    {
+      "id": 19,
+      "text": "B.S. Statistics, University at Buffalo, 2019"
+    }
+  ],
+  "extracted_resume_text": "Sofia Okonkwo\nsofia.okonkwo@example.com | (716) 555-0163 | Buffalo, NY\nSUMMARY\nData analyst with 5 years of experience in reporting and dashboards.\nEXPERIENCE\nSenior Data Analyst, Kaleida Health (2021 - Present)\n- Built 30 Tableau dashboards used by hospital operations teams\n- Wrote SQL pipelines that refresh patient volume reports nightly\n- Automated a manual reporting process, saving 20 hours per month\n- Presented findings to department heads each quarter\nData Analyst, M&T Bank (2019 - 2021)\n- Analyzed loan application data in SQL and Excel\n- Built a Python script that flags duplicate customer records\nPROJECTS\nHousing Price Explorer\n- Python notebook exploring public housing data with pandas\nSKILLS\nSQL, Python, pandas, Tableau, Excel, Git\nEDUCATION\nB.S. Statistics, University at Buffalo, 2019\n\n",
+  "focus_sections": ""
+}

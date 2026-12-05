@@ -1,0 +1,208 @@
+{
+  "overall_assessment": "The candidate has strong backend engineering experience, particularly in Python, with a focus on performance optimization and automation. However, the resume could be improved to better match the job requirements by highlighting more specific skills and experiences related to the shipment tracking platform.",
+  "match_score": 70,
+  "matched_skills": [
+    "Python",
+    "SQL",
+    "Docker",
+    "Git",
+    "Containerization",
+    "Python experience",
+    "SQL knowledge"
+  ],
+  "missing_skills": [
+    "FastAPI experience",
+    "Caching and performance tuning experience"
+  ],
+  "experience_feedback": "The candidate's experience in building and maintaining REST APIs, designing database schemas, and deploying services to AWS aligns well with the job requirements. However, the lack of specific experience in caching and performance tuning may be a concern.",
+  "recommendations": [
+    "In the Projects section, consider adding more detail about how the Flask API with a React map frontend relates to the shipment tracking platform, so that the candidate can demonstrate their understanding of the project's requirements and technologies.",
+    "In the SKILLS section, consider adding a bullet point specifically highlighting FastAPI experience, so that the candidate can showcase their proficiency in this key technology.",
+    "In the Projects section, consider adding more context about how the candidate's experience with caching and performance tuning in the TrailFinder project could be applied to the shipment tracking platform, so that the candidate can demonstrate their ability to optimize performance in a similar context."
+  ],
+  "keywords": [
+    "FastAPI",
+    "caching",
+    "performance tuning",
+    "containerization",
+    "AWS"
+  ],
+  "annotations": [
+    {
+      "line_id": 4,
+      "feedback": "This line lacks a clear job title or responsibility.",
+      "type": "missing",
+      "improved_text": ""
+    },
+    {
+      "line_id": 6,
+      "feedback": "Consider adding a brief description of the company or industry.",
+      "type": "improvement",
+      "improved_text": ""
+    },
+    {
+      "line_id": 7,
+      "feedback": "This line already meets the job description's requirements.",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 8,
+      "feedback": "Consider adding more context about the technology used (e.g. caching technology).",
+      "type": "improvement",
+      "improved_text": "Cut average response time from 800ms to 190ms by implementing caching with Redis."
+    },
+    {
+      "line_id": 9,
+      "feedback": "This line already meets the job description's requirements.",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 10,
+      "feedback": "This line already meets the job description's requirements.",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 11,
+      "feedback": "Consider adding more context about the testing framework or automation tool used.",
+      "type": "improvement",
+      "improved_text": "Set up GitHub Actions pipelines that run tests with Pytest on every pull request."
+    },
+    {
+      "line_id": 12,
+      "feedback": "This line lacks a clear job responsibility or achievement.",
+      "type": "missing",
+      "improved_text": ""
+    },
+    {
+      "line_id": 13,
+      "feedback": "Consider adding the number of businesses the Django application served, e.g., 'Maintained a Django application used by 300 small businesses'.",
+      "type": "improvement",
+      "improved_text": ""
+    },
+    {
+      "line_id": 14,
+      "feedback": "Rephrase to make the impact of the unit tests more concrete, e.g., 'Wrote unit tests that significantly increased code coverage from 40% to 85%'.",
+      "type": "improvement",
+      "improved_text": "Wrote unit tests that significantly increased code coverage from 40% to 85%"
+    },
+    {
+      "line_id": 16,
+      "feedback": "Consider adding more context about the project, e.g., 'TrailFinder - a Flask API integrated with a React map frontend'.",
+      "type": "improvement",
+      "improved_text": "TrailFinder - a Flask API integrated with a React map frontend"
+    },
+    {
+      "line_id": 17,
+      "feedback": "Rephrase to make the role of caching and performance tuning more explicit, e.g., 'Ingests OpenStreetMap data and optimizes its performance using Redis'.",
+      "type": "improvement",
+      "improved_text": "Ingests OpenStreetMap data and optimizes its performance using Redis"
+    },
+    {
+      "line_id": 19,
+      "feedback": "This line is concise and lists the required technologies without any unnecessary details.",
+      "type": "match",
+      "improved_text": ""
+    },
+    {
+      "line_id": 21,
+      "feedback": "Consider adding the university name or degree field to make the education section more complete.",
+      "type": "missing",
+      "improved_text": ""
+    }
+  ],
+  "resume_lines": [
+    {
+      "id": 0,
+      "text": "Jordan Alvarez"
+    },
+    {
+      "id": 1,
+      "text": "jordan.alvarez@example.com | (716) 555-0142 | Buffalo, NY"
+    },
+    {
+      "id": 2,
+      "text": "github.com/jalvarez"
+    },
+    {
+      "id": 3,
+      "text": "SUMMARY"
+    },
+    {
+      "id": 4,
+      "text": "Backend engineer with 4 years of experience building Python services."
+    },
+    {
+      "id": 5,
+      "text": "EXPERIENCE"
+    },
+    {
+      "id": 6,
+      "text": "Software Engineer, Northwind Logistics (2022 - Present)"
+    },
+    {
+      "id": 7,
+      "text": "Built 12 FastAPI endpoints serving 2 million requests per day"
+    },
+    {
+      "id": 8,
+      "text": "Cut average response time from 800ms to 190ms by adding caching"
+    },
+    {
+      "id": 9,
+      "text": "Designed PostgreSQL schemas for the shipment tracking product"
+    },
+    {
+      "id": 10,
+      "text": "Containerized services with Docker and deployed to AWS ECS"
+    },
+    {
+      "id": 11,
+      "text": "Set up GitHub Actions pipelines that run tests on every pull request"
+    },
+    {
+      "id": 12,
+      "text": "Junior Developer, Bluefin Software (2020 - 2022)"
+    },
+    {
+      "id": 13,
+      "text": "Maintained a Django application used by 300 small businesses"
+    },
+    {
+      "id": 14,
+      "text": "Wrote unit tests that raised coverage from 40% to 85%"
+    },
+    {
+      "id": 15,
+      "text": "PROJECTS"
+    },
+    {
+      "id": 16,
+      "text": "TrailFinder - Flask API with a React map frontend"
+    },
+    {
+      "id": 17,
+      "text": "Ingests OpenStreetMap data and caches results in Redis"
+    },
+    {
+      "id": 18,
+      "text": "SKILLS"
+    },
+    {
+      "id": 19,
+      "text": "Python, FastAPI, Django, Flask, SQL, PostgreSQL, Docker, AWS, Git"
+    },
+    {
+      "id": 20,
+      "text": "EDUCATION"
+    },
+    {
+      "id": 21,
+      "text": "B.S. Computer Science, University at Buffalo, 2020"
+    }
+  ],
+  "extracted_resume_text": "Jordan Alvarez\njordan.alvarez@example.com | (716) 555-0142 | Buffalo, NY\ngithub.com/jalvarez\nSUMMARY\nBackend engineer with 4 years of experience building Python services.\nEXPERIENCE\nSoftware Engineer, Northwind Logistics (2022 - Present)\n- Built 12 FastAPI endpoints serving 2 million requests per day\n- Cut average response time from 800ms to 190ms by adding caching\n- Designed PostgreSQL schemas for the shipment tracking product\n- Containerized services with Docker and deployed to AWS ECS\n- Set up GitHub Actions pipelines that run tests on every pull request\nJunior Developer, Bluefin Software (2020 - 2022)\n- Maintained a Django application used by 300 small businesses\n- Wrote unit tests that raised coverage from 40% to 85%\nPROJECTS\nTrailFinder - Flask API with a React map frontend\n- Ingests OpenStreetMap data and caches results in Redis\nSKILLS\nPython, FastAPI, Django, Flask, SQL, PostgreSQL, Docker, AWS, Git\nEDUCATION\nB.S. Computer Science, University at Buffalo, 2020\n\n",
+  "focus_sections": ""
+}
