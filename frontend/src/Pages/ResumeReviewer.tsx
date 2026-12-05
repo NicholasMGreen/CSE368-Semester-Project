@@ -6,7 +6,12 @@ import FeedbackDisplay from '../Components/FeedbackDisplay';
 import LoadingScreen from '../Components/LoadingScreen';
 import type { AnalysisResults } from '../Components/FeedbackDisplay';
 
-const ResumeReviewer: React.FC = () => {
+interface ResumeReviewerProps {
+  // Lets the app header know when results are on screen (for "New review").
+  onResultsChange?: (showing: boolean) => void;
+}
+
+const ResumeReviewer: React.FC<ResumeReviewerProps> = ({ onResultsChange }) => {
   const [resumeText, setResumeText] = useState('');
   const [jobDescription, setJobDescription] = useState('');
   const [resumeFile, setResumeFile] = useState<File | null>(null);
@@ -94,7 +99,10 @@ const ResumeReviewer: React.FC = () => {
       setAnalysisResults({
         ...data,
         originalText: data.extracted_resume_text || currentResumeText,
+        // Keep the uploaded file so the Resume tab can show the real PDF pages.
+        sourceFile: resumeInputMode === 'file' ? resumeFile : null,
       });
+      onResultsChange?.(true);
     } catch (error) {
       console.error('Error submitting resume:', error);
       // A network failure means the backend isn't reachable at all, which is a
@@ -113,6 +121,7 @@ const ResumeReviewer: React.FC = () => {
 
   const handleBack = () => {
     setAnalysisResults(null);
+    onResultsChange?.(false);
   };
 
   if (analysisResults) {
@@ -177,7 +186,7 @@ const ResumeReviewer: React.FC = () => {
             />
           </div>
         ) : (
-          <FileUploader onFileSelect={handleJdFileSelect} label="job description" />
+          <FileUploader file={jobDescriptionFile} onFileSelect={handleJdFileSelect} label="job description" />
         )}
 
         <div className="resume-input-header">
@@ -210,7 +219,7 @@ const ResumeReviewer: React.FC = () => {
             />
           </div>
         ) : (
-          <FileUploader onFileSelect={handleResumeFileSelect} label="your resume" />
+          <FileUploader file={resumeFile} onFileSelect={handleResumeFileSelect} label="your resume" />
         )}
 
         <div className="focus-section">
