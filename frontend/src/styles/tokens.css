@@ -37,6 +37,12 @@
   --color-bad: #b42318;            /* missing skills, errors */
   --color-bad-soft: #fbeae8;
   --color-bad-mark: rgba(240, 110, 100, 0.3);
+  /* Highlighter strengths for the resume: resting, then hovered or selected. */
+  --color-warn-mark-strong: rgba(245, 180, 60, 0.6);
+  --color-bad-mark-strong: rgba(240, 110, 100, 0.5);
+  --color-good-mark: rgba(140, 170, 70, 0.28);
+  --color-good-mark-strong: rgba(140, 170, 70, 0.46);
+  --color-scrim: rgba(28, 25, 23, 0.45);  /* behind dialogs */
 
   /* ---- Type ---- */
   --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;

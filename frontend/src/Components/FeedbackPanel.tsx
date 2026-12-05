@@ -3,6 +3,7 @@ import type { Annotation, ResumeLine } from '../types';
 import { TYPE_LABELS } from '../types';
 import { scrollWithin } from './scrollWithin';
 import FeedbackDetails from './FeedbackDetails';
+import AiLabel from './AiLabel';
 
 interface FeedbackPanelProps {
   annotations: Annotation[];
@@ -51,7 +52,7 @@ const FeedbackPanel: React.FC<FeedbackPanelProps> = ({
   return (
     <aside className="feedback-panel" aria-label="Line-by-line feedback">
       <div className="panel-header">
-        <h3>Line feedback</h3>
+        <h3>Line feedback<AiLabel /></h3>
         <span className="panel-count">{annotations.length}</span>
       </div>
 

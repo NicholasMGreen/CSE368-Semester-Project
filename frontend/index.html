@@ -2,7 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- ?v= forces browsers to fetch the icon again after it changes; Chrome
+         keeps favicons in its own cache and ignores normal reloads. Bump the
+         number whenever favicon.svg changes. -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Paper and Ink type: Fraunces for headings, Inter for everything else.
          Only font files are fetched; no resume data leaves the machine. -->

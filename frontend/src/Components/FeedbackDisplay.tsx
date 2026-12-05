@@ -3,6 +3,7 @@ import type { Annotation, AnalysisResults, ResumeLine } from '../types';
 import ResumeDocument from './ResumeDocument';
 import FeedbackPanel from './FeedbackPanel';
 import ScoreSummary from './ScoreSummary';
+import AiLabel from './AiLabel';
 
 // Kept so existing imports of the type from this file keep working.
 export type { AnalysisResults, ResumeLine } from '../types';
@@ -88,7 +89,7 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
       <div className="feedback-header">
         <button className="back-button" onClick={onBack}>← Back to editor</button>
         <div className="feedback-title-row">
-          <h2>Resume Analysis Results</h2>
+          <h2>Resume analysis results</h2>
           <div className="results-tabs" role="tablist" aria-label="Results views">
         <button
           role="tab"
@@ -133,35 +134,35 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
           <div className="overview-grid">
             <div className="overview-column">
               <section className="recommendations-section">
-                <h3>Recommendations</h3>
+                <h3>Recommendations<AiLabel /></h3>
                 <ul>
                   {recommendations.map((rec, i) => <li key={i}>{rec}</li>)}
                 </ul>
               </section>
               <section className="experience-section">
-                <h3>Work Experience</h3>
+                <h3>Work experience<AiLabel /></h3>
                 <p>{results.experience_feedback || 'No feedback on work experience.'}</p>
               </section>
             </div>
 
             <div className="overview-column">
               <section className="skills-section">
-                <h3>Skills Analysis</h3>
+                <h3>Skills analysis<AiLabel /></h3>
                 <div className="skills-group">
-                  <h4>Matched Skills</h4>
+                  <h4>Matched skills</h4>
                   <div className="tags">
                     {matchedSkills.map((skill) => <span key={skill} className="tag match">{skill}</span>)}
                   </div>
                 </div>
                 <div className="skills-group">
-                  <h4>Missing Skills</h4>
+                  <h4>Missing skills</h4>
                   <div className="tags">
                     {missingSkills.map((skill) => <span key={skill} className="tag missing">{skill}</span>)}
                   </div>
                 </div>
               </section>
               <section className="keywords-section">
-                <h3>Suggested Keywords</h3>
+                <h3>Suggested keywords<AiLabel /></h3>
                 <div className="tags">
                   {keywords.map((kw) => <span key={kw} className="tag keyword">{kw}</span>)}
                 </div>
@@ -235,7 +236,7 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
           display: inline-flex;
           gap: 4px;
           padding: 4px;
-          background: #eef2f0;
+          background: var(--color-sunken);
           border-radius: var(--radius-m);
         }
         .results-tabs button {
@@ -262,8 +263,8 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
           min-width: 22px;
           padding: 1px 7px;
           border-radius: 999px;
-          background: #fef3c7;
-          color: #92400e;
+          background: var(--color-warn-soft);
+          color: var(--color-warn);
           font-size: 0.75rem;
           font-weight: 600;
           text-align: center;
@@ -278,10 +279,11 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
         }
         .overview-column { display: flex; flex-direction: column; gap: 24px; }
         .overview section {
-          background: var(--surface);
-          padding: 24px;
-          border-radius: var(--radius-l);
-          box-shadow: var(--shadow);
+          background: var(--color-surface);
+          padding: var(--space-6);
+          border: 1px solid var(--color-rule);
+          border-radius: var(--radius-lg);
+          box-shadow: var(--shadow-sm);
         }
         .overview section h3 { margin-top: 0; }
         .resume-cta {
@@ -290,25 +292,25 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
           justify-content: space-between;
           gap: 16px;
           padding: 16px 24px;
-          border: 1px solid #fde68a;
+          border: 1px solid color-mix(in srgb, var(--color-warn) 25%, transparent);
           border-radius: var(--radius-l);
-          background: #fffbeb;
+          background: var(--color-warn-soft);
           color: var(--on-surface);
           font-size: 1rem;
           text-align: left;
           cursor: pointer;
           transition: border-color 0.15s, box-shadow 0.15s;
         }
-        .resume-cta:hover { border-color: #f59e0b; box-shadow: var(--shadow-sm); }
-        .cta-arrow { color: #b45309; font-weight: 600; white-space: nowrap; }
+        .resume-cta:hover { border-color: var(--color-warn); box-shadow: var(--shadow-sm); }
+        .cta-arrow { color: var(--color-warn); font-weight: 600; white-space: nowrap; }
         .tags { display: flex; flex-wrap: wrap; gap: 8px; }
         .tag { padding: 4px 12px; border-radius: 16px; font-size: 0.85rem; font-weight: 500; }
-        .tag.match { background: #e6f4ea; color: #1e8e3e; }
-        .tag.missing { background: #fce8e6; color: #d93025; }
-        .tag.keyword { background: #e8f0fe; color: #1a73e8; }
+        .tag.match { background: var(--color-good-soft); color: var(--color-good); }
+        .tag.missing { background: var(--color-bad-soft); color: var(--color-bad); }
+        .tag.keyword { background: var(--color-accent-soft); color: var(--color-accent); }
         .skills-group { margin-bottom: 20px; }
         .skills-group:last-child { margin-bottom: 0; }
-        .skills-group h4 { margin: 0 0 8px 0; font-size: 0.9rem; color: var(--on-surface-variant); }
+        .skills-group h4 { margin: 0 0 8px 0; font: 600 var(--text-sm)/1.3 var(--font-sans); letter-spacing: 0; color: var(--color-ink-muted); }
         .overview ul { margin: 0; padding-left: 20px; }
         .overview li { margin-bottom: 8px; color: var(--on-surface); }
 
@@ -330,7 +332,7 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
           position: relative; /* the line popover is placed inside it */
           overflow: auto;
           padding: 32px;
-          background: #e9edeb;
+          background: var(--color-sunken);
         }
         .doc-status, .doc-notice {
           max-width: 816px;
@@ -341,15 +343,15 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
         .doc-status { text-align: center; padding-top: 80px; }
         .doc-notice {
           padding: 10px 14px;
-          background: #fff;
+          background: var(--color-surface);
           border-radius: var(--radius-s);
           border-left: 3px solid var(--warning);
         }
         .doc-page {
           position: relative;
           margin: 0 auto 24px;
-          background: #fff;
-          box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12), 0 8px 24px rgba(15, 23, 42, 0.08);
+          background: var(--color-surface);
+          box-shadow: var(--shadow-sm), var(--shadow-md);
         }
         .doc-page img { display: block; width: 100%; height: 100%; user-select: none; }
 
@@ -363,13 +365,13 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
           mix-blend-mode: multiply;
           transition: background-color 0.15s, box-shadow 0.15s;
         }
-        .doc-highlight.type-improvement { background: rgba(250, 204, 21, 0.38); }
-        .doc-highlight.type-missing { background: rgba(248, 113, 113, 0.32); }
-        .doc-highlight.type-match { background: rgba(52, 211, 153, 0.26); }
-        .doc-highlight.type-improvement:hover, .doc-highlight.type-improvement.active { background: rgba(250, 204, 21, 0.6); }
-        .doc-highlight.type-missing:hover, .doc-highlight.type-missing.active { background: rgba(248, 113, 113, 0.5); }
-        .doc-highlight.type-match:hover, .doc-highlight.type-match.active { background: rgba(52, 211, 153, 0.42); }
-        .doc-highlight.active { box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.55); }
+        .doc-highlight.type-improvement { background: var(--color-warn-mark); }
+        .doc-highlight.type-missing { background: var(--color-bad-mark); }
+        .doc-highlight.type-match { background: var(--color-good-mark); }
+        .doc-highlight.type-improvement:hover, .doc-highlight.type-improvement.active { background: var(--color-warn-mark-strong); }
+        .doc-highlight.type-missing:hover, .doc-highlight.type-missing.active { background: var(--color-bad-mark-strong); }
+        .doc-highlight.type-match:hover, .doc-highlight.type-match.active { background: var(--color-good-mark-strong); }
+        .doc-highlight.active { box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-ink) 60%, transparent); }
         .doc-highlight:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
         /* Formatted text view */
@@ -378,24 +380,24 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
           padding: 56px 64px;
           font-size: 0.92rem;
           line-height: 1.55;
-          color: #111827;
+          color: var(--color-ink);
         }
         .sheet-line { padding: 1px 0; }
         .sheet-line[role="button"] { cursor: pointer; }
         .sheet-name { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 2px; }
-        .sheet-contact { font-size: 0.85rem; color: #4b5563; }
+        .sheet-contact { font-size: 0.85rem; color: var(--color-ink-muted); }
         .sheet-heading {
           margin-top: 18px;
           margin-bottom: 4px;
           padding-bottom: 3px;
-          border-bottom: 1px solid #d1d5db;
+          border-bottom: 1px solid var(--color-rule-strong);
           font-size: 0.78rem;
           font-weight: 700;
           letter-spacing: 0.08em;
         }
         .sheet-role { font-weight: 600; margin-top: 8px; }
         .sheet-bullet { position: relative; padding-left: 16px; }
-        .sheet-bullet::before { content: '•'; position: absolute; left: 3px; color: #6b7280; }
+        .sheet-bullet::before { content: '•'; position: absolute; left: 3px; color: var(--color-ink-subtle); }
         .sheet-empty { color: var(--on-surface-variant); }
         .sheet .doc-highlight {
           position: static;
@@ -424,7 +426,7 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
         .panel-count {
           padding: 1px 8px;
           border-radius: 999px;
-          background: #eef2f0;
+          background: var(--color-sunken);
           color: var(--on-surface-variant);
           font-size: 0.8rem;
           font-weight: 600;
@@ -450,15 +452,15 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
           transition: background-color 0.15s, border-color 0.15s, color 0.15s;
         }
         .filter-chip:hover:not(:disabled) { border-color: var(--outline-hover); }
-        .filter-chip.on { color: var(--on-surface); background: #f8faf9; border-color: #cbd5d1; }
+        .filter-chip.on { color: var(--on-surface); background: var(--color-paper); border-color: var(--color-rule-strong); }
         .filter-chip:not(.on) .chip-dot { opacity: 0.3; }
         .filter-chip:disabled { opacity: 0.45; cursor: default; }
         .filter-chip:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
         .chip-count { font-weight: 600; }
         .chip-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-        .type-improvement .chip-dot { background: #f59e0b; }
-        .type-missing .chip-dot { background: #ef4444; }
-        .type-match .chip-dot { background: #10b981; }
+        .type-improvement .chip-dot { background: var(--color-warn); }
+        .type-missing .chip-dot { background: var(--color-bad); }
+        .type-match .chip-dot { background: var(--color-good); }
 
         .panel-list {
           flex: 1;
@@ -479,17 +481,17 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
           cursor: pointer;
           transition: border-color 0.15s, box-shadow 0.15s;
         }
-        .feedback-card.type-improvement { border-left-color: #f59e0b; }
-        .feedback-card.type-missing { border-left-color: #ef4444; }
-        .feedback-card.type-match { border-left-color: #10b981; }
+        .feedback-card.type-improvement { border-left-color: var(--color-warn); }
+        .feedback-card.type-missing { border-left-color: var(--color-bad); }
+        .feedback-card.type-match { border-left-color: var(--color-good); }
         .feedback-card:hover { box-shadow: var(--shadow-sm); border-color: var(--outline-hover); }
         .feedback-card.active {
-          border-color: #94a3b8;
-          box-shadow: 0 0 0 1px #94a3b8, var(--shadow);
+          border-color: var(--color-ink-subtle);
+          box-shadow: 0 0 0 1px var(--color-ink-subtle), var(--shadow-md);
         }
-        .feedback-card.type-improvement.active { border-left-color: #f59e0b; }
-        .feedback-card.type-missing.active { border-left-color: #ef4444; }
-        .feedback-card.type-match.active { border-left-color: #10b981; }
+        .feedback-card.type-improvement.active { border-left-color: var(--color-warn); }
+        .feedback-card.type-missing.active { border-left-color: var(--color-bad); }
+        .feedback-card.type-match.active { border-left-color: var(--color-good); }
         .feedback-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
         .card-type {
           display: flex;
@@ -505,7 +507,7 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
           margin-left: auto;
           padding: 0 6px;
           border-radius: 4px;
-          background: #f1f5f9;
+          background: var(--color-sunken);
           font-weight: 500;
           text-transform: none;
           letter-spacing: 0;
@@ -514,7 +516,7 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
           margin: 8px 0 6px;
           padding-left: 10px;
           border-left: 2px solid var(--outline);
-          color: #334155;
+          color: var(--color-ink);
           font-size: 0.85rem;
           display: -webkit-box;
           -webkit-line-clamp: 2;
@@ -534,8 +536,8 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
         .card-tag {
           padding: 0 6px;
           border-radius: 4px;
-          background: #ecfdf5;
-          color: var(--primary-hover);
+          background: var(--color-accent-soft);
+          color: var(--color-accent);
           font-weight: 600;
           text-transform: none;
           letter-spacing: 0;
@@ -546,7 +548,7 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
           margin-top: 10px;
           padding: 8px 10px;
           border-radius: 8px;
-          background: #ecfdf5;
+          background: var(--color-accent-soft);
         }
         .rewrite-header {
           display: flex;
@@ -569,7 +571,7 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
           padding: 2px 4px;
           border-radius: 4px;
         }
-        .copy-button:hover { background: #d1fae5; }
+        .copy-button:hover { background: color-mix(in srgb, var(--color-accent) 12%, transparent); }
         .copy-button:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
 
         /* Popover anchored to the selected line on the resume */
@@ -583,14 +585,14 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
           border-top: 3px solid var(--popover-accent);
           border-radius: 12px;
           background: var(--surface);
-          box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18), 0 2px 6px rgba(15, 23, 42, 0.08);
+          box-shadow: var(--shadow-lg);
           animation: popover-in 0.14s ease-out;
         }
         .line-popover:focus { outline: none; }
-        .line-popover:focus-visible { box-shadow: 0 0 0 2px var(--primary), 0 12px 32px rgba(15, 23, 42, 0.18); }
-        .line-popover.type-improvement { --popover-accent: #f59e0b; }
-        .line-popover.type-missing { --popover-accent: #ef4444; }
-        .line-popover.type-match { --popover-accent: #10b981; }
+        .line-popover:focus-visible { box-shadow: var(--focus-ring), var(--shadow-lg); }
+        .line-popover.type-improvement { --popover-accent: var(--color-warn); }
+        .line-popover.type-missing { --popover-accent: var(--color-bad); }
+        .line-popover.type-match { --popover-accent: var(--color-good); }
         @keyframes popover-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
         .placement-above { animation-name: popover-in-above; }
         @keyframes popover-in-above { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
@@ -638,7 +640,7 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
           line-height: 1;
           cursor: pointer;
         }
-        .popover-close:hover { background: #eef2f0; color: var(--on-surface); }
+        .popover-close:hover { background: var(--color-sunken); color: var(--on-surface); }
         .popover-close:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
         .line-popover .details-rewrite { margin-top: 10px; }
         .popover-footer {
@@ -661,7 +663,7 @@ const FeedbackDisplay: React.FC<FeedbackDisplayProps> = ({ results, resumeText, 
           font-weight: 600;
           cursor: pointer;
         }
-        .popover-footer button:hover:not(:disabled) { background: #ecfdf5; }
+        .popover-footer button:hover:not(:disabled) { background: var(--color-accent-soft); }
         .popover-footer button:disabled { color: var(--on-surface-variant); opacity: 0.45; cursor: default; }
         .popover-footer button:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
 
